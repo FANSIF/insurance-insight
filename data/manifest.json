@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-22",
+  "period_start": "2021-01-01",
+  "period_end": "2026-12-22",
+  "frequency": "monthly; last available trading day; no interpolation",
+  "primary_bond_source": "CCDC / ChinaBond public historical yield curve",
+  "lpr_source": "Bank of China historical LPR page reproducing ChinaMoney quotations",
+  "limitations": [
+    "ICBC deposit and large-denomination CD history not yet collected",
+    "savings bonds issue rates require Ministry of Finance issue announcements",
+    "bank wealth management yield series require a consistent public methodology/provider",
+    "historical observations missing from source are not imputed"
+  ]
+}
