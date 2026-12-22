@@ -29,6 +29,8 @@ for start,end in periods:
         for col in ["10年","30年"]:
             if col not in df: df[col]=pd.NA
         df=df.dropna(subset=["日期"]).sort_values("日期")
+        df["month"]=df["日期"].dt.to_period("M")
+        df=df.groupby("month",as_index=False).tail(1)
         for _,r in df.iterrows():
             for tenor in ["10年","30年"]:
                 v=pd.to_numeric(r[tenor],errors="coerce")
@@ -55,8 +57,8 @@ try:
             for _,r in t.iterrows():
                 vals=[str(x).strip() for x in r.tolist()]
                 import re
-                d=next((x for x in vals if re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}",x)),None)
-                nums=[x for x in vals if re.fullmatch(r"\\d+\\.\\d+%?",x)]
+                d=next((x for x in vals if re.fullmatch(r"20\d{2}-\d{2}-\d{2}",x)),None)
+                nums=[x for x in vals if re.fullmatch(r"\d+\.\d+%?",x)]
                 if d and len(nums)>=2:
                     found.append({"date":d,"indicator":"lpr_1y","value":float(nums[0].replace("%","")),"unit":"%","source":url,"source_method":"Bank of China historical LPR table","status":"verified_secondary_official_bank"})
                     found.append({"date":d,"indicator":"lpr_5y_plus","value":float(nums[1].replace("%","")),"unit":"%","source":url,"source_method":"Bank of China historical LPR table","status":"verified_secondary_official_bank"})
