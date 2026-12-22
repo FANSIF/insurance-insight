@@ -25,9 +25,11 @@ def get(u):
     if not p.exists():
         for i in range(3):
             try:
-                if u.startswith("https://papi.icbc.com.cn/") and os.getenv("ICBC_GET"):
+                if u.startswith(
+                    ("https://papi.icbc.com.cn/", "https://www.ccb.com/")
+                ) and os.getenv("BANK_GET"):
                     result = subprocess.run(
-                        [os.environ["ICBC_GET"], u], capture_output=True, timeout=30
+                        [os.environ["BANK_GET"], u], capture_output=True, timeout=30
                     )
                     if result.returncode:
                         raise RuntimeError(result.stderr.decode(errors="replace"))

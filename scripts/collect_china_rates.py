@@ -35,9 +35,14 @@ cm = "https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis"
 ic = "https://papi.icbc.com.cn/interestRate/deposit/queryRMBDeposit"
 ia = "https://www.iachina.cn/module/web/jpage/dataproxy.jsp?page=1&webid=1&path=/&columnid=22&unitid=2849&permissiontype=0&startrecord=1&endrecord=100&perpage=10"
 ps = "https://www.psbc.com/cn/grfw/tzlc/gz/gzcpfwgg/index.html"
-wealth = (
-    "https://www.bankofchina.com/sdbapp/wmpnetworth/7784/7785/12886/index_1719.html"
-)
+nav_api = "https://www.bocwm.cn/webApi/cms/productNetWorth/getNetWorthImageByCode?productCode="
+funds = {
+    "CYQ1MA": "1个月最短持有期纯债 A",
+    "CYQ3MA": "3个月最短持有期纯债 A",
+    "WFCZRK02A": "稳富纯债日开2号 A",
+    "WFZQMBY2528": "稳富固收增强目标盈封闭式2025年28期",
+}
+nav_duplicates = {}
 cols = "date indicator value unit source source_url collection_time verification_status notes".split()
 db = defaultdict(dict)
 seen = set()
@@ -213,29 +218,43 @@ def savings(u):
 
 
 def fund(u):
-    text = get(u)[0].decode()
+    k = u.split("=")[-1]
+    data = json.loads(get(u)[0])
+    require(data["result"] and str(data["code"]) == "200", "中银理财返回失败")
     pts = {}
-    for block in text.split("var lb_sz = '封闭式（非现金管理）';")[1:]:
-        cells = re.findall(r"<td [^>]*>([^<>]*)</td>", block.split("}else")[0])
-        if not cells:
-            continue
-        require(
-            len(cells) == 6 and cells[0] == "WFZQMBY2528" and cells[5] not in pts,
-            "净值列变化或重复",
-        )
-        pts[cells[5]] = cells[4]
+    repeats = []
+    for d, v in zip(data["dateList"], data["cumulativeNetWorthList"], strict=True):
+        date.fromisoformat(d)
+        require(d <= now and D(v) > 0, "净值日期或取值异常")
+        if d in pts:
+            require(pts[d] == v, "重复日期存在净值冲突 " + d)
+            repeats.append(d)
+        pts[d] = v
+    nav_duplicates[k] = repeats
+    print(k, "相同日期同值去重", len(repeats))
     require(len(pts) >= 2, "无足够的累计净值")
     dates = sorted(pts)
     for a, b in zip(dates, dates[1:]):
         v = str(((D(pts[b]) / D(pts[a]) - 1) * 100).quantize(D(".000001")))
+        if (b, k) in db[wm]:
+            old = db[wm][b, k]
+            require(
+                (a, pts[a], pts[b])
+                == (old["start_date"], old["start_nav"], old["end_nav"]),
+                "历史区间或原始净值变更 " + b,
+            )
+            if old["source"] == "中国银行披露中银理财":
+                require(D(old["value"]) == D(v), "旧理财收益冲突")
+                seen.add((wm, (b, k)))
+                continue
         add(
             wm,
             b,
-            "WFZQMBY2528",
+            k,
             v,
-            "中国银行披露中银理财",
+            "中银理财",
             u,
-            "稳富固收增强目标盈封闭式2025年28期；相邻发布日期份额累计净值比减一，非年化，非行业平均",
+            funds[k] + "；相邻净值日累计净值比减一，非年化，非行业平均",
             "derived_from_nav",
             start_date=a,
             start_nav=pts[a],
@@ -448,7 +467,7 @@ def main():
             (deposits, ic + "DateList?type=CH"),
             (discover, ia),
             (discover, ps),
-            (fund, wealth),
+            *((fund, nav_api + k) for k in funds),
         ]
     )
     for fn, urls, f in [
@@ -517,6 +536,7 @@ def main():
         manifest = dict(
             as_of=now,
             datasets=stats,
+            identical_source_duplicates=nav_duplicates,
             checks=len(checks),
             errors=[],
             limitations="详见 QUALITY.md。无观测月对事件序列不等于漏采。当月未结束不生成月末值。",

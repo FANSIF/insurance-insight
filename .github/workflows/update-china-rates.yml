@@ -24,10 +24,10 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install requests beautifulsoup4 lxml
-      - name: Build ICBC HTTPS client
+      - name: Build ICBC and CCB HTTPS client
         run: |
-          go build -o "$RUNNER_TEMP/icbc-get" scripts/icbc.go
-          echo "ICBC_GET=$RUNNER_TEMP/icbc-get" >> "$GITHUB_ENV"
+          go build -o "$RUNNER_TEMP/bank-get" scripts/bank.go
+          echo "BANK_GET=$RUNNER_TEMP/bank-get" >> "$GITHUB_ENV"
       - name: Collect and verify
         env:
           FULL: ${{ inputs.full }}
