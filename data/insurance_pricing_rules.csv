@@ -1,0 +1,5 @@
+﻿date,indicator,value,unit,source,source_url,collection_time,verification_status,notes,published
+2013-08-05,ORD_rule,普通型人身保险预定利率由保险公司按照审慎原则自行决定,政策原文,中国保监会,https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=359800.json,2026-12-22T13:18:47+00:00,official_source_checked,保监发〔2013〕62号。高于评估利率上限的普通型产品需审批。,2013-08-02
+2015-02-16,UL_rule,万能型人身保险的最低保证利率由保险公司按照审慎原则自行决定,政策原文,中国保监会,https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=359811.json,2026-12-22T13:18:47+00:00,official_source_checked,保监发〔2015〕19号。高于评估利率上限须审批。,2015-02-13
+2015-10-01,DIV_rule,分红型人身保险的预定利率由保险公司按照审慎原则自行决定,政策原文,中国保监会,https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=359817.json,2026-12-22T13:18:47+00:00,official_source_checked,保监发〔2015〕93号。备案与审批分界不作为产品硬上限。,2015-09-28
+2025-05-01,UL_rule,可以对万能险最低保证利率设置保证期间，保证期满以后可以合理调整最低保证利率,政策原文,国家金融监督管理总局,https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=1206222.json,2026-12-22T13:18:47+00:00,official_source_checked,加强万能型人身保险监管通知。对既有业务另有过渡安排。,2025-04-25
