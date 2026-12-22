@@ -173,11 +173,24 @@ def savings(u):
     d = re.search(
         r"(?:发行期为|将于)(20\d\d)年(\d+)月(\d+)日至(?:20\d\d年)?(?:\d+月)?(\d+)日", t
     )
-    y, m, a, b = map(int, d.groups())
+    if "www.ccb.com" in u:
+        year = re.search(r"(20[0-9]{2})年第[一二三四五六七八九十]+期", t)[1]
+        d = re.search(r"将于([0-9]+)月([0-9]+)日至([0-9]+)月([0-9]+)日", t)
+        require(d[1] == d[3], "跨月发行需复核")
+        y, m, a, b = map(int, [year, d[1], d[2], d[4]])
+    else:
+        y, m, a, b = map(int, d.groups())
     rates = re.findall(
         r"(第[一二三四五六七八九十]+期)(?:国债|[（(](?:国债|券种)代码：?\d+）[^；]{1,60}，)?期限([35])年，票面年?利率为?([\d.]+)%",
         t,
     )
+    if "www.ccb.com" in u:
+        rates = re.findall(
+            r"(第[一二三四五六七八九十]+期)储蓄国债（"
+            + kind
+            + r"）期限为([35])年，票面年利率([0-9.]+)%",
+            t,
+        )
     if not rates:
         rates = re.findall(
             r"(第[一二三四五六七八九十]+期)为([35])年期[^；]{1,35}票面年利率([0-9.]+)[％%]",
@@ -190,7 +203,7 @@ def savings(u):
             str(date(y, m, a)),
             ("E" if kind == "电子式" else "P") + k,
             v,
-            "邮储银行" if bank else "财政部",
+            "邮储银行" if bank else ("建设银行" if "www.ccb.com" in u else "财政部"),
             u,
             kind + "，个人，持有到期",
             batch=str(y) + "年" + batch,
@@ -367,7 +380,15 @@ def assess():
                 ins: "2025-01",
                 wm: mm[0],
             }.get(f, "2021-01")
-            end = mm[-1] if f == wm else month
+            end = (
+                mm[-1]
+                if f == wm
+                else (
+                    str(today.replace(day=1) - timedelta(days=1))[:7]
+                    if f == monthly
+                    else month
+                )
+            )
             span = set(months(start, end))
             missing = sorted(span - set(mm))
             anomalies = []
@@ -438,7 +459,23 @@ def main():
     ]:
         known = {r["source_url"] for r in db[f].values()}
         jobs.extend((fn, u) for u in urls if full or u not in known)
+    previous = {f: set(db[f]) for f in files}
     pool(lambda pair: run(*pair), jobs)
+    for f in files:
+        fetched = {key for name, key in seen if name == f}
+        print(f, "本次源记录", len(fetched), "新增", len(fetched - previous[f]))
+        if f in (lpr, dep, wm, daily):
+            expected = previous[f]
+            if f == daily and not full:
+                start = min(
+                    u.split("startDate=")[1][:10] for fn, u in jobs if fn == bond
+                )
+                expected = {key for key in expected if key[0] >= start}
+            if expected - fetched:
+                errors.append(f"{f} 源表遗漏已有记录 {len(expected-fetched)} 条")
+    if db[daily] and (today - date.fromisoformat(max(db[daily])[0])).days > 12:
+        errors.append("中债最新观测已超过12天，请核对节假日或数据源")
+
     run(compare, cm)
     for r in old_lpr:
         k = (r["date"], {"lpr_1y": "LPR1", "lpr_5y_plus": "LPR5+"}[r["indicator"]])
