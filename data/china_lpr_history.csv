@@ -1,179 +1,179 @@
-﻿date,indicator,value,unit,source,source_method,status
-2019-08-20,lpr_1y,4.25,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-08-20,lpr_5y_plus,4.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-09-20,lpr_1y,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-09-20,lpr_5y_plus,4.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-10-21,lpr_1y,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-10-21,lpr_5y_plus,4.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-11-20,lpr_1y,4.15,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-11-20,lpr_5y_plus,4.8,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-12-20,lpr_1y,4.15,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2019-12-20,lpr_5y_plus,4.8,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-01-20,lpr_1y,4.15,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-01-20,lpr_5y_plus,4.8,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-02-20,lpr_1y,4.05,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-02-20,lpr_5y_plus,4.75,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-03-20,lpr_1y,4.05,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-03-20,lpr_5y_plus,4.75,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-04-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-04-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-05-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-05-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-06-22,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-06-22,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-07-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-07-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-08-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-08-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-09-21,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-09-21,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-10-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-10-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-11-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-11-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-12-21,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2020-12-21,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-01-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-01-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-02-22,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-02-22,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-03-22,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-03-22,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-04-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-04-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-05-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-05-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-06-21,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-06-21,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-07-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-07-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-08-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-08-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-09-22,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-09-22,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-10-20,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-10-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-11-22,lpr_1y,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-11-22,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-12-20,lpr_1y,3.8,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2021-12-20,lpr_5y_plus,4.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-01-20,lpr_1y,3.7,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-01-20,lpr_5y_plus,4.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-02-21,lpr_1y,3.7,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-02-21,lpr_5y_plus,4.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-03-21,lpr_1y,3.7,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-03-21,lpr_5y_plus,4.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-04-20,lpr_1y,3.7,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-04-20,lpr_5y_plus,4.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-05-20,lpr_1y,3.7,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-05-20,lpr_5y_plus,4.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-06-20,lpr_1y,3.7,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-06-20,lpr_5y_plus,4.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-07-20,lpr_1y,3.7,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-07-20,lpr_5y_plus,4.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-08-22,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-08-22,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-09-20,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-09-20,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-10-20,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-10-20,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-11-21,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-11-21,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-12-20,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2022-12-20,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-01-20,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-01-20,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-02-20,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-02-20,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-03-20,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-03-20,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-04-20,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-04-20,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-05-22,lpr_1y,3.65,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-05-22,lpr_5y_plus,4.3,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-06-20,lpr_1y,3.55,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-06-20,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-07-20,lpr_1y,3.55,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-07-20,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-08-21,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-08-21,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-09-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-09-20,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-10-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-10-20,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-11-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-11-20,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-12-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2023-12-20,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-01-22,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-01-22,lpr_5y_plus,4.2,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-02-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-02-20,lpr_5y_plus,3.95,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-03-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-03-20,lpr_5y_plus,3.95,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-04-22,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-04-22,lpr_5y_plus,3.95,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-05-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-05-20,lpr_5y_plus,3.95,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-06-20,lpr_1y,3.45,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-06-20,lpr_5y_plus,3.95,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-07-22,lpr_1y,3.35,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-07-22,lpr_5y_plus,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-08-20,lpr_1y,3.35,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-08-20,lpr_5y_plus,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-09-20,lpr_1y,3.35,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-09-20,lpr_5y_plus,3.85,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-10-21,lpr_1y,3.1,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-10-21,lpr_5y_plus,3.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-11-20,lpr_1y,3.1,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-11-20,lpr_5y_plus,3.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-12-20,lpr_1y,3.1,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2024-12-20,lpr_5y_plus,3.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-01-20,lpr_1y,3.1,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-01-20,lpr_5y_plus,3.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-02-20,lpr_1y,3.1,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-02-20,lpr_5y_plus,3.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-03-20,lpr_1y,3.1,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-03-20,lpr_5y_plus,3.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-04-21,lpr_1y,3.1,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-04-21,lpr_5y_plus,3.6,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-05-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-05-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-06-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-06-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-07-21,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-07-21,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-08-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-08-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-09-22,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-09-22,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-10-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-10-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-11-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-11-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-12-22,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2025-12-22,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-01-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-01-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-02-24,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-02-24,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-03-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-03-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-04-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-04-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-05-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-05-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-06-22,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-06-22,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-07-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-07-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-08-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-08-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-09-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-09-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-10-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-10-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-11-20,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-11-20,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-12-21,lpr_1y,3.0,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
-2026-12-21,lpr_5y_plus,3.5,%,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,Bank of China historical LPR table,verified_secondary_official_bank
+﻿date,indicator,value,unit,source,source_url,collection_time,verification_status,notes
+2019-08-20,LPR1,4.25,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-08-20,LPR5+,4.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-09-20,LPR1,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-09-20,LPR5+,4.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-10-21,LPR1,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-10-21,LPR5+,4.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-11-20,LPR1,4.15,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-11-20,LPR5+,4.80,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-12-20,LPR1,4.15,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2019-12-20,LPR5+,4.80,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-01-20,LPR1,4.15,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-01-20,LPR5+,4.80,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-02-20,LPR1,4.05,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-02-20,LPR5+,4.75,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-03-20,LPR1,4.05,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-03-20,LPR5+,4.75,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-04-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-04-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-05-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-05-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-06-22,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-06-22,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-07-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-07-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-08-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-08-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-09-21,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-09-21,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-10-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-10-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-11-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-11-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-12-21,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2020-12-21,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-01-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-01-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-02-22,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-02-22,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-03-22,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-03-22,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-04-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-04-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-05-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-05-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-06-21,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-06-21,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-07-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-07-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-08-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-08-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-09-22,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-09-22,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-10-20,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-10-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-11-22,LPR1,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-11-22,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-12-20,LPR1,3.80,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2021-12-20,LPR5+,4.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-01-20,LPR1,3.70,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-01-20,LPR5+,4.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-02-21,LPR1,3.70,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-02-21,LPR5+,4.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-03-21,LPR1,3.70,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-03-21,LPR5+,4.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-04-20,LPR1,3.70,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-04-20,LPR5+,4.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-05-20,LPR1,3.70,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-05-20,LPR5+,4.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-06-20,LPR1,3.70,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-06-20,LPR5+,4.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-07-20,LPR1,3.70,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-07-20,LPR5+,4.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-08-22,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-08-22,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-09-20,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-09-20,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-10-20,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-10-20,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-11-21,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-11-21,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-12-20,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2022-12-20,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-01-20,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-01-20,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-02-20,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-02-20,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-03-20,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-03-20,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-04-20,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-04-20,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-05-22,LPR1,3.65,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-05-22,LPR5+,4.30,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-06-20,LPR1,3.55,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-06-20,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-07-20,LPR1,3.55,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-07-20,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-08-21,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-08-21,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-09-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-09-20,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-10-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-10-20,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-11-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-11-20,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-12-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2023-12-20,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-01-22,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-01-22,LPR5+,4.20,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-02-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-02-20,LPR5+,3.95,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-03-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-03-20,LPR5+,3.95,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-04-22,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-04-22,LPR5+,3.95,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-05-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-05-20,LPR5+,3.95,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-06-20,LPR1,3.45,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-06-20,LPR5+,3.95,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-07-22,LPR1,3.35,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-07-22,LPR5+,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-08-20,LPR1,3.35,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-08-20,LPR5+,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-09-20,LPR1,3.35,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-09-20,LPR5+,3.85,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-10-21,LPR1,3.10,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-10-21,LPR5+,3.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-11-20,LPR1,3.10,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-11-20,LPR5+,3.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-12-20,LPR1,3.10,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2024-12-20,LPR5+,3.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-01-20,LPR1,3.10,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-01-20,LPR5+,3.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-02-20,LPR1,3.10,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-02-20,LPR5+,3.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-03-20,LPR1,3.10,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-03-20,LPR5+,3.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-04-21,LPR1,3.10,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-04-21,LPR5+,3.60,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-05-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-05-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-06-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-06-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-07-21,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-07-21,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-08-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-08-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-09-22,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-09-22,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-10-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-10-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-11-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-11-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-12-22,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2025-12-22,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-01-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-01-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-02-24,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-02-24,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-03-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-03-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-04-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-04-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-05-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-05-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-06-22,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-06-22,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-07-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-07-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-08-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-08-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-09-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-09-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-10-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-10-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-11-20,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-11-20,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-12-21,LPR1,3.00,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上
+2026-12-21,LPR5+,3.50,%,中国银行转载全国银行间同业拆借中心,https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html,2026-12-22T12:56:57+00:00,bank_table_checked,改革后公布日，LPR5+ 为5年期以上

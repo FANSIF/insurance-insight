@@ -1,81 +1,497 @@
-#!/usr/bin/env python3
-"""Build a provenance-preserving monthly China rates dataset.
-Sources: ChinaBond public history endpoint via AKShare; ChinaMoney LPR history page.
-No interpolation. Missing observations remain blank and are flagged.
-"""
-from pathlib import Path
-from datetime import date
-import pandas as pd
-import akshare as ak
-import requests
-from bs4 import BeautifulSoup
+"""Run from repository root. Validate before publishing. No interpolation."""
 
-OUT=Path("data"); OUT.mkdir(exist_ok=True)
-START="2021-01-01"
-END=date.today().isoformat()
-rows=[]
-# ChinaBond endpoint limits each query to < 1 year; use half-year windows.
-periods=[]
-for year in range(2021,date.today().year+1):
-    periods.extend([(f"{year}-01-01",f"{year}-07-01"),(f"{year}-07-01",f"{year+1}-01-01")])
-for start,end in periods:
-    if pd.Timestamp(start).date()>date.today(): continue
-    end=min(end,END)
+from sources import (
+    get,
+    soup,
+    bonds,
+    pool,
+    today,
+    Path,
+    datetime,
+    date,
+    timezone,
+    json,
+    re,
+    urljoin,
+    timedelta,
+)
+from decimal import Decimal as D
+from collections import defaultdict
+import csv, sys, tempfile, shutil, calendar, os
+
+OUT = Path("data")
+here = Path(__file__).parent
+now = str(today)
+month = now[:7]
+daily = "china_govt_bond_daily"
+monthly = "china_govt_bond_monthly"
+lpr = "china_lpr_history"
+dep = "icbc_deposit_history"
+sav = "china_savings_bond_history"
+ins = "insurance_research_history"
+wm = "china_wealth_management"
+boc = "https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html"
+cm = "https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis"
+ic = "https://papi.icbc.com.cn/interestRate/deposit/queryRMBDeposit"
+ia = "https://www.iachina.cn/module/web/jpage/dataproxy.jsp?page=1&webid=1&path=/&columnid=22&unitid=2849&permissiontype=0&startrecord=1&endrecord=100&perpage=10"
+ps = "https://www.psbc.com/cn/grfw/tzlc/gz/gzcpfwgg/index.html"
+wealth = (
+    "https://www.bankofchina.com/sdbapp/wmpnetworth/7784/7785/12886/index_1719.html"
+)
+cols = "date indicator value unit source source_url collection_time verification_status notes".split()
+db = defaultdict(dict)
+seen = set()
+errors = []
+checks = []
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def add(file, d, k, v, src, u, note, status="official_source_checked", **kw):
+    date.fromisoformat(d)
+    require(d <= now and D("-5") < D(v) < D("20"), f"异常值 {d} {k} {v}")
+    key = (d, k)
+    require((file, key) not in seen, f"源内重复 {file} {key}")
+    seen.add((file, key))
+    row = dict(zip(cols, [d, k, v, "%", src, u, get(u)[1], status, note]), **kw)
+    old = db[file].get(key)
+    if old:
+        require(D(old["value"]) == D(v), f'历史冲突 {key} {old["value"]} vs {v}')
+        if old["source_url"].split("&endDate")[0] == u.split("&endDate")[0] and all(
+            old.get(c) == a for c, a in kw.items()
+        ):
+            return
+    db[file][key] = row
+
+
+def tables(u):
+    for tr in soup(u).select("tr"):
+        yield [x.get_text(strip=True) for x in tr.select("td,th")]
+
+
+def bond(u):
+    rows = list(tables(u))
+    require(
+        ["曲线名称", "日期", "3月", "6月", "1年", "3年", "5年", "7年", "10年", "30年"]
+        in rows,
+        "中债表头变化",
+    )
+    lo, hi = re.findall(r"\d{4}-\d\d-\d\d", u)
+    days = []
+    for a in rows:
+        if not a or a[0] != "中债国债收益率曲线":
+            continue
+        require(len(a) == 10 and lo <= a[1] <= hi, "中债列数或日期错误")
+        days.append(a[1])
+        for k, v in zip(["CGB10", "CGB30"], a[-2:]):
+            add(daily, a[1], k, v, "中债", u, "中债国债收益率曲线，年收益率")
+    require(days or (today - date.fromisoformat(lo)).days < 10, "中债空表")
+    print(lo, hi, len(days), "中债日期")
+
+
+def loan(u):
+    for a in tables(u):
+        if (
+            len(a) == 3
+            and re.fullmatch(r"20\d\d-\d\d-\d\d", a[0])
+            and a[0] >= "2019-08-20"
+        ):
+            for k, v in zip(["LPR1", "LPR5+"], a[1:]):
+                add(
+                    lpr,
+                    a[0],
+                    k,
+                    v.rstrip("%"),
+                    "中国银行转载全国银行间同业拆借中心",
+                    u,
+                    "改革后公布日，LPR5+ 为5年期以上",
+                    "bank_table_checked",
+                )
+    require(any(f == lpr for f, key in seen), "LPR空表")
+
+
+def compare(u):
+    a = json.loads(get(u)[0])["records"]
+    require(len(a) >= 5, "货币网有效报价不足5期")
+    for x in a:
+        for k, c in [("LPR1", "1Y"), ("LPR5+", "5Y")]:
+            key = (x["showDateCN"], k)
+            require(
+                key in db[lpr] and D(db[lpr][key]["value"]) == D(x[c]),
+                f"货币网交叉检查失败 {key}",
+            )
+            checks.append([*key, db[lpr][key]["value"], x[c], u, get(u)[1]])
+
+
+def deposits(u):
+    ds = json.loads(get(u)[0])["data"]
+    require(len(ds) >= 8, "工行调整日列表不完整")
+    for d in ds:
+        if d < "2015-10-24":
+            continue
+        link = ic + "Info?type=CH&date=" + d
+        x = json.loads(get(link)[0])["data"]
+        for k, c in zip("135", ["OneYear", "ThreeYears", "FiveYears"]):
+            add(
+                dep,
+                d,
+                "ICBC" + k,
+                x["zczq" + c],
+                "中国工商银行",
+                link,
+                "人民币定期整存整取挂牌年利率；非专享或网点实际成交。2015年为窗口前基准。",
+            )
+
+
+def research(u):
+    t = soup(u).get_text(strip=True)
+    d = (
+        datetime.strptime(re.search(r"20\d\d年\d+月\d+日", t)[0], "%Y年%m月%d日")
+        .date()
+        .isoformat()
+    )
+    v = re.search(r"普通型人身保险产品预定利率研究值为([\d.]+)\s*%", t)
+    require(v, "未见明确研究值")
+    add(
+        ins,
+        d,
+        "RESEARCH",
+        v[1],
+        "中国保险行业协会",
+        u,
+        "普通型人身保险产品预定利率研究值，公告日；非上限",
+    )
+
+
+def savings(u):
+    t = re.sub(r"\s+", "", soup(u).get_text(strip=True))
+    bank = "psbc" in u
+    kind = re.search("储蓄国债（(电子式|凭证式)）", t)[1]
+    d = re.search(
+        r"(?:发行期为|将于)(20\d\d)年(\d+)月(\d+)日至(?:20\d\d年)?(?:\d+月)?(\d+)日", t
+    )
+    y, m, a, b = map(int, d.groups())
+    rates = re.findall(
+        r"(第[一二三四五六七八九十]+期)(?:国债|[（(](?:国债|券种)代码：?\d+）[^；]{1,60}，)?期限([35])年，票面年?利率为?([\d.]+)%",
+        t,
+    )
+    if not rates:
+        rates = re.findall(
+            r"(第[一二三四五六七八九十]+期)为([35])年期[^；]{1,35}票面年利率([0-9.]+)[％%]",
+            t,
+        )
+    require([r[1] for r in rates] == ["3", "5"], "储蓄国债期限或批次解析失败")
+    for batch, k, v in rates:
+        add(
+            sav,
+            str(date(y, m, a)),
+            ("E" if kind == "电子式" else "P") + k,
+            v,
+            "邮储银行" if bank else "财政部",
+            u,
+            kind + "，个人，持有到期",
+            batch=str(y) + "年" + batch,
+            end_date=str(date(y, m, b)),
+            payment="按年付息" if kind == "电子式" else "到期一次还本付息",
+        )
+
+
+def fund(u):
+    text = get(u)[0].decode()
+    pts = {}
+    for block in text.split("var lb_sz = '封闭式（非现金管理）';")[1:]:
+        cells = re.findall(r"<td [^>]*>([^<>]*)</td>", block.split("}else")[0])
+        if not cells:
+            continue
+        require(
+            len(cells) == 6 and cells[0] == "WFZQMBY2528" and cells[5] not in pts,
+            "净值列变化或重复",
+        )
+        pts[cells[5]] = cells[4]
+    require(len(pts) >= 2, "无足够的累计净值")
+    dates = sorted(pts)
+    for a, b in zip(dates, dates[1:]):
+        v = str(((D(pts[b]) / D(pts[a]) - 1) * 100).quantize(D(".000001")))
+        add(
+            wm,
+            b,
+            "WFZQMBY2528",
+            v,
+            "中国银行披露中银理财",
+            u,
+            "稳富固收增强目标盈封闭式2025年28期；相邻发布日期份额累计净值比减一，非年化，非行业平均",
+            "derived_from_nav",
+            start_date=a,
+            start_nav=pts[a],
+            end_nav=pts[b],
+        )
+
+
+def run(fn, u):
     try:
-        df=ak.bond_china_yield(start_date=start,end_date=end)
-        if df is None or df.empty: raise RuntimeError("empty response")
-        df=df[df["曲线名称"].astype(str).str.contains("国债收益率曲线",na=False)].copy()
-        df["日期"]=pd.to_datetime(df["日期"],errors="coerce")
-        for col in ["10年","30年"]:
-            if col not in df: df[col]=pd.NA
-        df=df.dropna(subset=["日期"]).sort_values("日期")
-        df["month"]=df["日期"].dt.to_period("M")
-        df=df.groupby("month",as_index=False).tail(1)
-        for _,r in df.iterrows():
-            for tenor in ["10年","30年"]:
-                v=pd.to_numeric(r[tenor],errors="coerce")
-                rows.append({"date":r["日期"].date().isoformat(),"month":str(r["日期"].to_period("M")),
-                    "indicator":f"china_govt_bond_{tenor}","value":None if pd.isna(v) else float(v),
-                    "unit":"%","source":"https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
-                    "source_method":"AKShare bond_china_yield / CCDC curve","status":"verified_observation" if pd.notna(v) else "missing"})
+        fn(u)
     except Exception as e:
-        print(f"BOND_FETCH_ERROR {start}..{end}: {type(e).__name__}: {e}")
+        msg = f"{fn.__name__} {u}: {type(e).__name__}: {e}"
+        errors.append(msg)
+        print(msg, file=sys.stderr)
 
-if rows:
-    bond=pd.DataFrame(rows)
-    bond.to_csv(OUT/"china_govt_bond_monthly.csv",index=False,encoding="utf-8-sig")
-else:
-    print("NO_BOND_ROWS: do not overwrite existing file")
-# LPR historical page from Bank of China reproduces ChinaMoney published quotations.
-url="https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html"
-try:
-    tables=pd.read_html(url)
-    found=[]
-    for t in tables:
-        cols=" ".join(map(str,t.columns))
-        if len(t.columns)>=3:
-            for _,r in t.iterrows():
-                vals=[str(x).strip() for x in r.tolist()]
-                import re
-                d=next((x for x in vals if re.fullmatch(r"20\d{2}-\d{2}-\d{2}",x)),None)
-                nums=[x for x in vals if re.fullmatch(r"\d+\.\d+%?",x)]
-                if d and len(nums)>=2:
-                    found.append({"date":d,"indicator":"lpr_1y","value":float(nums[0].replace("%","")),"unit":"%","source":url,"source_method":"Bank of China historical LPR table","status":"verified_secondary_official_bank"})
-                    found.append({"date":d,"indicator":"lpr_5y_plus","value":float(nums[1].replace("%","")),"unit":"%","source":url,"source_method":"Bank of China historical LPR table","status":"verified_secondary_official_bank"})
-    if found:
-        pd.DataFrame(found).drop_duplicates(["date","indicator"]).sort_values(["date","indicator"]).to_csv(OUT/"china_lpr_history.csv",index=False,encoding="utf-8-sig")
-    else: print("LPR_PARSE_WARNING: page format changed; retain prior file")
-except Exception as e:
-    print(f"LPR_FETCH_ERROR: {type(e).__name__}: {e}")
-# Manifest with explicit limitations.
-manifest={"generated_at":date.today().isoformat(),"period_start":START,"period_end":END,
-"frequency":"monthly; last available trading day; no interpolation",
-"primary_bond_source":"CCDC / ChinaBond public historical yield curve",
-"lpr_source":"Bank of China historical LPR page reproducing ChinaMoney quotations",
-"limitations":["ICBC deposit and large-denomination CD history not yet collected",
-"savings bonds issue rates require Ministry of Finance issue announcements",
-"bank wealth management yield series require a consistent public methodology/provider",
-"historical observations missing from source are not imputed"]}
-import json
-(OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
-print("DATA_BUILD_COMPLETE")
+
+def discover(u):
+    if u == ia:
+        pairs = re.findall('href="(/art/[^"]+)">([^<]*)', get(u)[0].decode())
+        links = {
+            urljoin(u, h)
+            for h, t in pairs
+            if "利率研究专家咨询委员会例会" in t and h >= "/art/2026/"
+        }
+        require(pairs, "协会索引为空")
+        for link in sorted(links - existing_research):
+            run(research, link)
+    else:
+        links = [
+            urljoin(u, a["href"])
+            for a in soup(u).select('a[href^="./20"]')
+            if "储蓄国债" in a.text and "销售公告" in a.text
+        ]
+        require(links, "邮储索引为空")
+        for link in set(links):
+            if link.split("/")[-2] > "202611":
+                run(savings, link)
+
+
+cap = "insurance_pricing_history"
+cd = "icbc_large_cd_history"
+doc = (
+    "https://v.icbc.com.cn/userfiles/Resources/ICBC/grjr/download/2021/grdecd202201.doc"
+)
+reg = "https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=1175200.json"
+
+
+def pricing(u):
+    from bs4 import BeautifulSoup
+
+    r = json.loads(get(u)[0])["data"]
+    t = BeautifulSoup(r["docClob"], "lxml").get_text(strip=True)
+    require("金发〔2024〕18号" in t, "监管文号变化")
+    for k, kind, rule in [
+        ("ORD", "普通型", "预定"),
+        ("DIV", "分红型", "预定"),
+        ("UL", "万能型", "最低保证"),
+    ]:
+        pos = t.index("新备案的" + kind + "保险产品" + rule + "利率上限为")
+        when = re.findall(r"自(20\d+年\d+月\d+日)起", t[:pos])[-1]
+        d = datetime.strptime(when, "%Y年%m月%d日").date().isoformat()
+        v = re.search(r"上限为([0-9.]+)%", t[pos:])[1]
+        add(
+            cap,
+            d,
+            k,
+            v,
+            "国家金融监督管理总局",
+            u,
+            "金发〔2024〕18号 新备案"
+            + kind
+            + rule
+            + "利率上限；历史生效事件，不代表当前值",
+            published=r["publishDate"][:10],
+        )
+
+
+def certificates(u):
+    t = get(u)[0].decode("utf-16-le", "ignore")
+    items = t.split("产品名称\x07")[1:]
+    require(len(items) == 6, "工行DOC版本变化")
+    for i, z in enumerate(items, 1):
+        name = z.split("\x07")[0]
+
+        def field(k):
+            return z.split(k + "\x07")[1].split("\x07")[0]
+
+        require(field("发行期") == "2022年01月01日-2022年12月31日", "发行期变动")
+        amt = field("产品起存金额")
+        tiers = dict(
+            (term, m) for m, term in re.findall(r"(\d+)万元（(\d+年)期）", amt)
+        )
+        for term, v in zip(
+            field("产品期限").split("/"), field("产品利率").split("/"), strict=True
+        ):
+            threshold = tiers.get(term, amt.split("万元")[0])
+            add(
+                cd,
+                "2022-01-01",
+                f"CD{i}_{term}",
+                v.rstrip("%"),
+                "中国工商银行",
+                u,
+                name + "，购买当日起息；" + amt,
+                term=term,
+                minimum_cny=str(int(threshold) * 10000),
+                end_date="2022-12-31",
+                sale_status="公告发行期已结束，实际售罄日未知",
+            )
+
+
+def months(start, end):
+    y, m = map(int, start.split("-"))
+    while f"{y:04}-{m:02}" <= end:
+        yield f"{y:04}-{m:02}"
+        y, m = y + m // 12, m % 12 + 1
+
+
+def read(file):
+    p = OUT / (file + ".csv")
+    if not p.exists():
+        return []
+    return list(csv.DictReader(p.open(encoding="utf-8-sig")))
+
+
+def assess():
+    stats = {}
+    for f in files:
+        group = defaultdict(list)
+        for key, row in sorted(db[f].items()):
+            group[key[1]].append(row)
+        if not group:
+            errors.append(f + " 空库")
+        stats[f] = {}
+        for k, rows in group.items():
+            mm = [r["date"][:7] for r in rows]
+            fixed = f in [daily, monthly, lpr]
+            start = {
+                daily: "2021-01",
+                monthly: "2021-01",
+                lpr: "2019-08",
+                ins: "2025-01",
+                wm: mm[0],
+            }.get(f, "2021-01")
+            end = mm[-1] if f == wm else month
+            span = set(months(start, end))
+            missing = sorted(span - set(mm))
+            anomalies = []
+            for i, r in enumerate(rows):
+                if not -5 < float(r["value"]) < 20 or (
+                    i
+                    and f in [daily, lpr]
+                    and abs(D(r["value"]) - D(rows[i - 1]["value"])) > 1
+                ):
+                    anomalies.append(r["date"])
+            dup = len(mm) - len(set(mm)) if f in [monthly, lpr] else None
+            if anomalies or dup or (fixed and any(m < month for m in missing)):
+                errors.append(f"{k} 异常{anomalies} 重月{dup} 无观测{missing}")
+            stats[f][k] = dict(
+                rows=len(rows),
+                first=rows[0]["date"],
+                last=rows[-1]["date"],
+                period=[start, end],
+                coverage=f"{len(span)-len(missing)}/{len(span)}",
+                no_observation=missing,
+                duplicate_keys=0,
+                duplicate_months=dup,
+                anomalies=anomalies,
+                sources=sorted({r["source"] for r in rows}),
+            )
+        print(f, len(db[f]), min(db[f], default=[""])[0], max(db[f], default=[""])[0])
+    return stats
+
+
+files = [daily, monthly, lpr, dep, sav, ins, cap, cd, wm]
+
+
+def main():
+    global existing_research
+    old_lpr = []
+    for f in files:
+        for r in read(f):
+            if "source_url" not in r and f == lpr:
+                old_lpr.append(r)
+                continue
+            key = (r["date"], r["indicator"])
+            require(
+                key not in db[f] and set(cols) <= r.keys(),
+                f"已有重复或未知格式 {f} {key}",
+            )
+            db[f][key] = r
+    full = "--full" in sys.argv or not db[daily]
+    existing_research = set((here / "research_urls.txt").read_text().split())
+    jobs = [
+        (bond, u)
+        for u in bonds()
+        if full or u.split("endDate=")[1][:10] >= str(today - timedelta(days=35))
+    ]
+    jobs.extend(
+        [
+            (loan, boc),
+            (deposits, ic + "DateList?type=CH"),
+            (discover, ia),
+            (discover, ps),
+            (fund, wealth),
+        ]
+    )
+    for fn, urls, f in [
+        (research, existing_research, ins),
+        (savings, (here / "savings_urls.txt").read_text().split(), sav),
+        (pricing, [reg], cap),
+        (certificates, [doc], cd),
+    ]:
+        known = {r["source_url"] for r in db[f].values()}
+        jobs.extend((fn, u) for u in urls if full or u not in known)
+    pool(lambda pair: run(*pair), jobs)
+    run(compare, cm)
+    for r in old_lpr:
+        k = (r["date"], {"lpr_1y": "LPR1", "lpr_5y_plus": "LPR5+"}[r["indicator"]])
+        require(D(db[lpr][k]["value"]) == D(r["value"]), f"旧LPR不匹配 {k}")
+    print("旧LPR核对", len(old_lpr), "货币网交叉核对", len(checks))
+    latest = {}
+    for (d, k), r in sorted(db[daily].items()):
+        latest[d[:7], k] = r
+    new = {}
+    for (m, k), r in latest.items():
+        if m == month:
+            continue
+        new[r["date"], k] = dict(r, notes="已结束月份最后一个中债有效观测日", month=m)
+    for (d, k), r in db[monthly].items():
+        require(
+            (d, k) in new and new[d, k]["value"] == r["value"],
+            f"月末变动，需复核 {d} {k}",
+        )
+    db[monthly] = new
+    stats = assess()
+    if errors:
+        print(json.dumps(dict(errors=errors, stats=stats), ensure_ascii=False))
+        sys.exit(1)
+    OUT.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp)
+        for f in files:
+            rows = [r for _, r in sorted(db[f].items())]
+            with (stage / (f + ".csv")).open(
+                "w", encoding="utf-8-sig", newline=""
+            ) as out:
+                w = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+                w.writeheader()
+                w.writerows(rows)
+        with open("checks.csv", "w", encoding="utf-8-sig", newline="") as o:
+            w = csv.writer(o)
+            w.writerow(["date", "indicator", "BOC", "ChinaMoney", "url", "checked_at"])
+            w.writerows(checks)
+        manifest = dict(
+            as_of=now,
+            datasets=stats,
+            checks=len(checks),
+            errors=[],
+            limitations="详见 QUALITY.md。无观测月对事件序列不等于漏采。当月未结束不生成月末值。",
+        )
+        (stage / "manifest.json").write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+        )
+        for p in stage.iterdir():
+            dest = OUT / p.name
+            if not dest.exists() or p.read_bytes() != dest.read_bytes():
+                shutil.copyfile(p, dest)
+
+
+if __name__ == "__main__":
+    main()

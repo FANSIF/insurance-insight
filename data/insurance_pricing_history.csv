@@ -1,0 +1,4 @@
+﻿date,indicator,value,unit,source,source_url,collection_time,verification_status,notes,published
+2024-09-01,ORD,2.5,%,国家金融监督管理总局,https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=1175200.json,2026-12-22T13:03:07+00:00,official_source_checked,金发〔2024〕18号 新备案普通型预定利率上限；历史生效事件，不代表当前值,2024-08-02
+2024-10-01,DIV,2.0,%,国家金融监督管理总局,https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=1175200.json,2026-12-22T13:03:07+00:00,official_source_checked,金发〔2024〕18号 新备案分红型预定利率上限；历史生效事件，不代表当前值,2024-08-02
+2024-10-01,UL,1.5,%,国家金融监督管理总局,https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=1175200.json,2026-12-22T13:03:07+00:00,official_source_checked,金发〔2024〕18号 新备案万能型最低保证利率上限；历史生效事件，不代表当前值,2024-08-02

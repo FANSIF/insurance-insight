@@ -1,0 +1,56 @@
+from datetime import date, datetime, timezone, timedelta
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urljoin
+import requests, os, hashlib, json, re, time
+from bs4 import BeautifulSoup
+
+today = datetime.now(timezone(timedelta(hours=8))).date()
+
+
+def get(u):
+    p = (
+        Path(
+            os.getenv(
+                "CACHE",
+                "/tmp/china-rates-"
+                + os.getenv("GITHUB_RUN_ID", str(os.getpid()))
+                + "-"
+                + os.getenv("GITHUB_RUN_ATTEMPT", ""),
+            )
+        )
+        / hashlib.sha256(u.encode()).hexdigest()
+    )
+    p.parent.mkdir(exist_ok=True)
+    if not p.exists():
+        for i in range(3):
+            try:
+                r = requests.get(u, timeout=25)
+                r.raise_for_status()
+                if not r.content:
+                    raise ValueError("empty response")
+                p.write_bytes(r.content)
+                break
+            except Exception:
+                if i == 2:
+                    raise
+                time.sleep(i + 1)
+    return p.read_bytes(), datetime.fromtimestamp(
+        p.stat().st_mtime, timezone.utc
+    ).isoformat(timespec="seconds")
+
+
+def soup(u):
+    return BeautifulSoup(get(u)[0].decode("utf8", "replace"), "lxml")
+
+
+def pool(fn, items):
+    with ThreadPoolExecutor(5) as ex:
+        return list(ex.map(fn, items))
+
+
+def bonds():
+    for y in range(2021, today.year + 1):
+        for a, b in [("01-01", "06-30"), ("07-01", "12-31")]:
+            if f"{y}-{a}" <= str(today):
+                yield f'https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate={y}-{a}&endDate={min(str(today),str(y)+"-"+b)}&gjqx=0&qxId=ycqx&locale=cn_ZH'
