@@ -2,7 +2,7 @@ from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin
-import requests, os, hashlib, json, re, time
+import requests, os, hashlib, json, re, time, subprocess
 from bs4 import BeautifulSoup
 
 today = datetime.now(timezone(timedelta(hours=8))).date()
@@ -25,11 +25,20 @@ def get(u):
     if not p.exists():
         for i in range(3):
             try:
-                r = requests.get(u, timeout=25)
-                r.raise_for_status()
-                if not r.content:
+                if u.startswith("https://papi.icbc.com.cn/") and os.getenv("ICBC_GET"):
+                    result = subprocess.run(
+                        [os.environ["ICBC_GET"], u], capture_output=True, timeout=30
+                    )
+                    if result.returncode:
+                        raise RuntimeError(result.stderr.decode(errors="replace"))
+                    content = result.stdout
+                else:
+                    r = requests.get(u, timeout=25)
+                    r.raise_for_status()
+                    content = r.content
+                if not content:
                     raise ValueError("empty response")
-                p.write_bytes(r.content)
+                p.write_bytes(content)
                 break
             except Exception:
                 if i == 2:
