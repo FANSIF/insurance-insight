@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163dcc">
+<title>INSURANCE INSIGHT｜全球金融·保险·康养研究</title>
+<style>
+:root{--blue:#163dcc;--ink:#15213b;--muted:#71809b;--bg:#f4f7fc;--line:#e5eaf3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(125deg,#102b9b,#2454ef);color:#fff;padding:38px max(22px,calc((100% - 1120px)/2)) 30px}
+.brand{font-size:12px;letter-spacing:.22em;opacity:.8}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:12px 0 8px;letter-spacing:.04em}.hero p{margin:0;color:#dbe5ff}.stamp{font-size:12px;color:#dbe5ff}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 max(18px,calc((100% - 1120px)/2));display:flex;gap:22px;overflow:auto}
+nav a{white-space:nowrap;text-decoration:none;color:#4c5c78;padding:14px 0;font-size:13px}nav a:hover{color:var(--blue)}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.welcome{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--blue);font-weight:700}.welcome h2{margin:5px 0;font-size:22px}.welcome p{margin:0;color:var(--muted);font-size:13px}.pill{background:#edf2ff;color:var(--blue);border-radius:99px;padding:7px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.card h3{margin:0 0 4px;font-size:17px}.sub{color:var(--muted);font-size:12px}.metric{font-size:30px;color:var(--blue);font-weight:700;letter-spacing:-.03em;margin-top:8px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:30px 2px 12px}.section-title h2{margin:0;font-size:21px}.section-title span{font-size:12px;color:var(--muted)}
+.chart-wrap{margin-top:14px}svg{width:100%;height:auto;display:block;touch-action:pan-y;overflow:visible}.tip{min-height:28px;color:var(--blue);font-weight:650;font-size:14px;margin-top:8px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:6px}
+ul.clean{list-style:none;padding:0;margin:12px 0 0}ul.clean li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}ul.clean small{color:var(--muted)}.tag{font-size:11px;border-radius:5px;padding:3px 7px;background:#edf2ff;color:var(--blue);white-space:nowrap}
+.notice{background:#f7f9ff;border-left:3px solid var(--blue);padding:12px 14px;color:#53617a;font-size:13px;margin-top:14px}
+footer{max-width:1120px;margin:30px auto;padding:18px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+@media(max-width:760px){.span8,.span4{grid-column:span 12}.card{padding:17px}.welcome{padding:18px}.metric{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="brand">PRIVATE RESEARCH DESK · 2026</div><div class="hero"><div><h1>INSURANCE INSIGHT</h1><p>全球金融 · 保险 · 医疗 · 康养研究中心</p></div><div class="stamp">市场数据｜行业洞察｜家庭财富规划</div></div></header>
+<nav><a href="#overview">研究总览</a><a href="#rates">核心利率</a><a href="#insurance">保险市场</a><a href="#health">医疗与康养</a><a href="#reports">日报与周报</a></nav>
+<main>
+<section class="welcome" id="overview"><div><div class="eyebrow">WELCOME TO YOUR RESEARCH DESK</div><h2>把重要变化，转化为保障方案判断。</h2><p>聚焦真正影响保险定价、客户保障与家庭资产配置的市场信息。</p></div><span class="pill">克莱因蓝 · 研究版首页</span></section>
+<div class="section-title" id="rates"><h2>核心利率观察</h2><span>图表可点击或滑动查看数据点</span></div>
+<div class="grid">
+<section class="card span8"><h3>保险预定利率研究值</h3><div class="sub">季度数据 · 以实际公告期展示</div><div class="metric">1.90%</div><div class="sub">最近一次已记录值｜2026年第三季度</div><div class="chart-wrap"><svg id="rateChart" viewBox="0 0 720 290" role="img" aria-label="保险预定利率研究值交互折线图"></svg><div class="tip" id="rateTip" aria-live="polite">选择图中任意数据点查看数值</div></div><div class="legend"><span><i class="dot"></i>预定利率研究值</span></div><div class="notice">研究提示：研究值是观察保险产品定价趋势的重要指标，但不等于客户保单实际收益率，也不能单独据此判断产品必然调整。</div></section>
+<section class="card span4"><h3>重点跟踪指标</h3><div class="sub">优先保留与保险业务直接相关的数据</div><ul class="clean"><li><span>中国10年期国债</span><b>核心</b></li><li><span>中国30年期国债</span><b>核心</b></li><li><span>5年期以上LPR</span><b>核心</b></li><li><span>5年期定期存款</span><b>核心</b></li><li><span>保险预定利率研究值</span><b>核心</b></li><li><span>分红险红利实现率</span><b>重点</b></li></ul></section>
+<section class="card span4" id="insurance"><h3>保险市场研究</h3><div class="sub">内地 · 香港 · 全球</div><ul class="clean"><li><span>普通型、分红型、万能型产品定价</span><span class="tag">持续跟踪</span></li><li><span>保险公司投资收益与偿付能力</span><span class="tag">持续跟踪</span></li><li><span>分红险红利实现率</span><span class="tag">持续跟踪</span></li><li><span>香港美元保险与汇率风险</span><span class="tag">持续跟踪</span></li></ul></section>
+<section class="card span4" id="health"><h3>医疗与康养</h3><div class="sub">产品保障与服务体系</div><ul class="clean"><li><span>百万医疗险与续保规则</span><span class="tag">研究方向</span></li><li><span>中高端医疗与高端医疗</span><span class="tag">研究方向</span></li><li><span>TPA、自营医疗网络与直付</span><span class="tag">研究方向</span></li><li><span>养老社区、医养结合与长护险</span><span class="tag">研究方向</span></li></ul></section>
+<section class="card span4" id="reports"><h3>研究报告中心</h3><div class="sub">每日快报 · 每周深度报告</div><ul class="clean"><li><span>每日金融保险快报</span><small>待接入自动发布</small></li><li><span>全球金融保险康养周报</span><small>待接入自动发布</small></li><li><span>历史报告与数据归档</span><small>待接入数据库</small></li></ul></section>
+<section class="card span12"><h3>数据质量与使用说明</h3><p class="sub">本网站当前为首版界面与交互功能演示。图中季度研究值来自此前整理的记录，尚未在本次部署中逐条重新核验；其余栏目为规划中的研究模块，不代表已经完成数据接入或自动更新。</p><div class="notice">正式发布数据时，将标注统计口径、数据日期、来源链接及核验状态。对于非连续发行数据，不进行虚构插值；历史缺口会明确标注。</div></section>
+</div>
+</main>
+<footer>INSURANCE INSIGHT · 公开研究展示页｜不构成保险产品推荐或投资建议。数据以官方发布及原始来源为准。</footer>
+<script>
+const values=[['2025 Q1',2.34],['2025 Q2',2.13],['2025 Q3',1.99],['2025 Q4',1.90],['2026 Q1',1.89],['2026 Q2',1.93],['2026 Q3',1.94],['2026 Q4',1.90]];
+const svg=document.getElementById('rateChart'),tip=document.getElementById('rateTip'),W=720,H=290,L=55,R=18,T=20,B=48,min=1.7,max=2.5;
+const px=i=>L+i*(W-L-R)/(values.length-1),py=v=>T+(max-v)*(H-T-B)/(max-min);
+function draw(active){let out='';[1.8,2.0,2.2,2.4].forEach(v=>{out+=`<line x1="${L}" y1="${py(v)}" x2="${W-R}" y2="${py(v)}" stroke="#e8edf5"/><text x="5" y="${py(v)+4}" fill="#8290a8" font-size="12">${v.toFixed(1)}%</text>`});
+out+=`<polyline points="${values.map((d,i)=>px(i)+','+py(d[1])).join(' ')}" fill="none" stroke="#163dcc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+values.forEach((d,i)=>{out+=`<text x="${px(i)}" y="${H-14}" text-anchor="middle" fill="#7a879e" font-size="11">${d[0]}</text><circle data-i="${i}" cx="${px(i)}" cy="${py(d[1])}" r="${i===active?8:5}" fill="#163dcc" stroke="#fff" stroke-width="2" style="cursor:pointer"/>`});
+if(active>=0)out+=`<line x1="${px(active)}" y1="${T}" x2="${px(active)}" y2="${H-B+3}" stroke="#9aa9c7" stroke-dasharray="4 4"/>`;
+svg.innerHTML=out;svg.querySelectorAll('circle').forEach(c=>{c.addEventListener('pointerdown',e=>{e.stopPropagation();select(+c.dataset.i)})});if(active>=0)tip.textContent=values[active][0]+' · '+values[active][1].toFixed(2)+'%';}
+function select(i){draw(i)}function nearest(e){const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;let i=0;for(let j=1;j<values.length;j++)if(Math.abs(px(j)-x)<Math.abs(px(i)-x))i=j;select(i)}
+svg.addEventListener('pointerdown',nearest);svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.buttons===0)nearest(e)});draw(7);
+</script>
+</body></html>
