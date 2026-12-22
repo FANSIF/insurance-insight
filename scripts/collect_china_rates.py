@@ -14,31 +14,30 @@ OUT=Path("data"); OUT.mkdir(exist_ok=True)
 START="2021-01-01"
 END=date.today().isoformat()
 rows=[]
-# ChinaBond endpoint limits each query to < 1 year; split into calendar-year windows.
+# ChinaBond endpoint limits each query to < 1 year; use half-year windows.
+periods=[]
 for year in range(2021,date.today().year+1):
-    start=f"{year}-01-01"
-    end=f"{year+1}-01-01" if year<date.today().year else END
+    periods.extend([(f"{year}-01-01",f"{year}-07-01"),(f"{year}-07-01",f"{year+1}-01-01")])
+for start,end in periods:
+    if pd.Timestamp(start).date()>date.today(): continue
+    end=min(end,END)
     try:
         df=ak.bond_china_yield(start_date=start,end_date=end)
-        if df is None or df.empty:
-            raise RuntimeError("empty response")
+        if df is None or df.empty: raise RuntimeError("empty response")
         df=df[df["曲线名称"].astype(str).str.contains("国债收益率曲线",na=False)].copy()
         df["日期"]=pd.to_datetime(df["日期"],errors="coerce")
         for col in ["10年","30年"]:
             if col not in df: df[col]=pd.NA
         df=df.dropna(subset=["日期"]).sort_values("日期")
-        # Month-end observation = last available trading-day observation in each month.
-        df["month"]=df["日期"].dt.to_period("M")
-        monthly=df.groupby("month",as_index=False).tail(1)
-        for _,r in monthly.iterrows():
+        for _,r in df.iterrows():
             for tenor in ["10年","30年"]:
                 v=pd.to_numeric(r[tenor],errors="coerce")
-                rows.append({"date":r["日期"].date().isoformat(),"month":str(r["month"]),
+                rows.append({"date":r["日期"].date().isoformat(),"month":str(r["日期"].to_period("M")),
                     "indicator":f"china_govt_bond_{tenor}","value":None if pd.isna(v) else float(v),
                     "unit":"%","source":"https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
                     "source_method":"AKShare bond_china_yield / CCDC curve","status":"verified_observation" if pd.notna(v) else "missing"})
     except Exception as e:
-        print(f"BOND_FETCH_ERROR {year}: {type(e).__name__}: {e}")
+        print(f"BOND_FETCH_ERROR {start}..{end}: {type(e).__name__}: {e}")
 
 if rows:
     bond=pd.DataFrame(rows)
