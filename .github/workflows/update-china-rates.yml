@@ -30,6 +30,7 @@ jobs:
           echo "BANK_GET=$RUNNER_TEMP/bank-get" >> "$GITHUB_ENV"
       - name: Collect and verify
         env:
+          CCB_ARCHIVE: "1" # Three static 2025 notices; see scripts/archive/ccb.json
           FULL: ${{ inputs.full }}
         run: |
           set -o pipefail

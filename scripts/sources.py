@@ -9,6 +9,13 @@ today = datetime.now(timezone(timedelta(hours=8))).date()
 
 
 def get(u):
+    if u.startswith("https://www.ccb.com/") and os.getenv("CCB_ARCHIVE") == "1":
+        ref = json.loads((Path(__file__).parent / "archive/ccb.json").read_text())[u]
+        body = ref["excerpt"].encode()
+        if hashlib.sha256(body).hexdigest() != ref["excerpt_sha256"]:
+            raise ValueError("建行归档摘要校验失败")
+        return body, ref["collected_at"]
+
     p = (
         Path(
             os.getenv(

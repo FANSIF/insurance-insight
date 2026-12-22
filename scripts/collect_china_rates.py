@@ -57,14 +57,35 @@ def require(ok, msg):
 
 def add(file, d, k, v, src, u, note, status="official_source_checked", **kw):
     date.fromisoformat(d)
-    require(d <= now and D("-5") < D(v) < D("20"), f"异常值 {d} {k} {v}")
+    require(
+        d <= now and (file == rules or D("-5") < D(v) < D("20")), f"异常值 {d} {k} {v}"
+    )
     key = (d, k)
     require((file, key) not in seen, f"源内重复 {file} {key}")
     seen.add((file, key))
-    row = dict(zip(cols, [d, k, v, "%", src, u, get(u)[1], status, note]), **kw)
+    row = dict(
+        zip(
+            cols,
+            [
+                d,
+                k,
+                v,
+                "政策原文" if file == rules else "%",
+                src,
+                u,
+                get(u)[1],
+                status,
+                note,
+            ],
+        ),
+        **kw,
+    )
     old = db[file].get(key)
     if old:
-        require(D(old["value"]) == D(v), f'历史冲突 {key} {old["value"]} vs {v}')
+        require(
+            (old["value"] == v if file == rules else D(old["value"]) == D(v)),
+            f'历史冲突 {key} {old["value"]} vs {v}',
+        )
         if old["source_url"].split("&endDate")[0] == u.split("&endDate")[0] and all(
             old.get(c) == a for c, a in kw.items()
         ):
@@ -174,7 +195,9 @@ def research(u):
 def savings(u):
     t = re.sub(r"\s+", "", soup(u).get_text(strip=True))
     bank = "psbc" in u
-    kind = re.search("储蓄国债（(电子式|凭证式)）", t)[1]
+    if "www.ccb.com" in u and os.getenv("CCB_ARCHIVE") == "1":
+        print("建行历史公告使用已保存原文节选，非联网重取", u)
+    kind = re.search("储蓄国债[（(](电子式|凭证式)[）)]", t)[1]
     d = re.search(
         r"(?:发行期为|将于)(20\d\d)年(\d+)月(\d+)日至(?:20\d\d年)?(?:\d+月)?(\d+)日", t
     )
@@ -211,6 +234,11 @@ def savings(u):
             "邮储银行" if bank else ("建设银行" if "www.ccb.com" in u else "财政部"),
             u,
             kind + "，个人，持有到期",
+            status=(
+                "archived_official_excerpt"
+                if "www.ccb.com" in u and os.getenv("CCB_ARCHIVE") == "1"
+                else "official_source_checked"
+            ),
             batch=str(y) + "年" + batch,
             end_date=str(date(y, m, b)),
             payment="按年付息" if kind == "电子式" else "到期一次还本付息",
@@ -244,7 +272,10 @@ def fund(u):
                 "历史区间或原始净值变更 " + b,
             )
             if old["source"] == "中国银行披露中银理财":
-                require(D(old["value"]) == D(v), "旧理财收益冲突")
+                require(
+                    (D(old["value"]) == D(v)),
+                    "旧理财收益冲突",
+                )
                 seen.add((wm, (b, k)))
                 continue
         add(
@@ -300,6 +331,63 @@ doc = (
     "https://v.icbc.com.cn/userfiles/Resources/ICBC/grjr/download/2021/grdecd202201.doc"
 )
 reg = "https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=1175200.json"
+
+
+rules = "insurance_pricing_rules"
+rule_text = {
+    "359800": (
+        "ORD_rule",
+        "普通型人身保险预定利率由保险公司按照审慎原则自行决定",
+        "保监发〔2013〕62号。高于评估利率上限的普通型产品需审批。",
+    ),
+    "359811": (
+        "UL_rule",
+        "万能型人身保险的最低保证利率由保险公司按照审慎原则自行决定",
+        "保监发〔2015〕19号。高于评估利率上限须审批。",
+    ),
+    "359817": (
+        "DIV_rule",
+        "分红型人身保险的预定利率由保险公司按照审慎原则自行决定",
+        "保监发〔2015〕93号。备案与审批分界不作为产品硬上限。",
+    ),
+    "1206222": (
+        "UL_rule",
+        "可以对万能险最低保证利率设置保证期间，保证期满以后可以合理调整最低保证利率",
+        "加强万能型人身保险监管通知。对既有业务另有过渡安排。",
+    ),
+}
+
+
+def rule(u):
+    from bs4 import BeautifulSoup
+
+    r = json.loads(get(u)[0])["data"]
+    t = re.sub(r"\s+", "", BeautifulSoup(r["docClob"], "lxml").get_text(strip=True))
+    idx = str(r["docId"])
+    key, quote, note = rule_text[idx]
+    require(quote in t, "监管原文变动")
+    dates = re.findall(r"自(20\d+年\d+月\d+日)起(?:实施|施行)", t)
+    require(len(dates) == 1, "实施日不唯一")
+    d = datetime.strptime(dates[0], "%Y年%m月%d日").date().isoformat()
+    src = "中国保监会" if idx.startswith("359") else "国家金融监督管理总局"
+    published = r["publishDate"][:10]
+    add(rules, d, key, quote, src, u, note, published=published)
+    if idx == "359800":
+        v = re.search(
+            r"分红型人身保险的预定利率、万能型人身保险的最低保证利率不得高于([0-9.]+)%",
+            t,
+        )[1]
+        for k, kind in [("DIV", "分红型预定利率"), ("UL", "万能型最低保证利率")]:
+            add(
+                cap,
+                d,
+                k,
+                v,
+                src,
+                u,
+                "保监发〔2013〕62号 " + kind + "上限，后续改革见制度事件表",
+                published=published,
+            )
 
 
 def pricing(u):
@@ -398,6 +486,8 @@ def assess():
                 lpr: "2019-08",
                 ins: "2025-01",
                 wm: mm[0],
+                cap: "2013-08",
+                rules: "2013-08",
             }.get(f, "2021-01")
             end = (
                 mm[-1]
@@ -412,10 +502,14 @@ def assess():
             missing = sorted(span - set(mm))
             anomalies = []
             for i, r in enumerate(rows):
-                if not -5 < float(r["value"]) < 20 or (
-                    i
-                    and f in [daily, lpr]
-                    and abs(D(r["value"]) - D(rows[i - 1]["value"])) > 1
+                if (
+                    f != rules
+                    and not -5 < float(r["value"]) < 20
+                    or (
+                        i
+                        and f in [daily, lpr]
+                        and abs(D(r["value"]) - D(rows[i - 1]["value"])) > 1
+                    )
                 ):
                     anomalies.append(r["date"])
             dup = len(mm) - len(set(mm)) if f in [monthly, lpr] else None
@@ -437,7 +531,7 @@ def assess():
     return stats
 
 
-files = [daily, monthly, lpr, dep, sav, ins, cap, cd, wm]
+files = [daily, monthly, lpr, dep, sav, ins, cap, cd, wm, rules]
 
 
 def main():
@@ -474,6 +568,7 @@ def main():
         (research, existing_research, ins),
         (savings, (here / "savings_urls.txt").read_text().split(), sav),
         (pricing, [reg], cap),
+        (rule, [reg.replace("1175200", idx) for idx in rule_text], rules),
         (certificates, [doc], cd),
     ]:
         known = {r["source_url"] for r in db[f].values()}
