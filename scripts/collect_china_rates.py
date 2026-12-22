@@ -631,7 +631,7 @@ def main():
         manifest = dict(
             as_of=now,
             datasets=stats,
-            identical_source_duplicates=nav_duplicates,
+            identical_source_duplicates=dict(sorted(nav_duplicates.items())),
             checks=len(checks),
             errors=[],
             limitations="详见 QUALITY.md。无观测月对事件序列不等于漏采。当月未结束不生成月末值。",
