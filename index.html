@@ -1,57 +1,360 @@
 ---
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>INSURANCE INSIGHT｜全球保险金融研究</title><style>
-:root{--navy:#101d3b;--blue:#1746d1;--ink:#18243b;--muted:#71809a;--line:#e6ebf3;--paper:#f5f7fb}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-decoration:none}.shell{max-width:1180px;margin:auto;padding:0 22px}.mast{background:var(--navy);color:#b9c7df;font-size:11px;letter-spacing:.16em;padding:10px 0}.hero{background:radial-gradient(circle at 80% 0,#3156b5,transparent 34%),linear-gradient(115deg,#101d3b,#173b9b 75%,#1746d1);color:white;padding:38px 0}.hero h1{font-size:clamp(30px,4vw,48px);letter-spacing:.07em;margin:9px 0}.hero p{color:#dce5ff;margin:0}.kicker{font-size:10px;letter-spacing:.2em;color:#b9d1ff;font-weight:800}.nav{position:sticky;top:0;z-index:9;background:#fffffff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.navin{display:flex;gap:25px;overflow:auto;white-space:nowrap}.nav a{padding:14px 0;display:block;color:#56647c;font-size:12px;font-weight:700}.nav a:hover{color:var(--blue)}main{padding:26px 0 55px}.section{margin:30px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:13px}.head h2{font-size:22px;margin:3px 0}.head p,.muted{color:var(--muted);font-size:12px;margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 3px 14px #14264a08}.overview{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}.lead{padding:24px}.lead h2{font-size:23px;margin:8px 0}.lead p{color:var(--muted)}.btn{display:inline-block;background:var(--blue);color:white;padding:9px 15px;border-radius:6px;font-size:12px;font-weight:750;margin-top:10px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:16px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:28px;color:var(--blue);display:block;font-variant-numeric:tabular-nums}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pillar{min-height:145px}.pillar h3{font-size:16px;margin:7px 0}.pillar p{font-size:12px;color:var(--muted);margin:0}.num{font-size:10px;letter-spacing:.16em;color:var(--blue);font-weight:800}.twocol{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);background:#f8faff}.tag{display:inline-block;background:#edf2ff;color:var(--blue);padding:3px 7px;border-radius:4px;font-size:10px}.warning{background:#fff8e8;border-left:3px solid #c3913e;padding:12px;color:#705b37;font-size:12px;margin-top:12px}.newsroom{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}.newsitem{padding:16px 0;border-top:1px solid var(--line)}.newsitem h3{font-size:16px;margin:7px 0}.newsitem p{font-size:12px;color:#586782;margin:6px 0}.newsitem a{font-weight:700;font-size:12px}.newsitem .tag{margin-right:7px}.footer{background:var(--navy);color:#aebbd2;padding:24px 0;font-size:11px}@media(max-width:760px){.shell{padding:0 15px}.overview,.twocol{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.head{display:block}.head p{margin-top:5px}}
 
-#markets .tools,#period,#downloads{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
-#markets select,#period button{font:inherit;padding:7px 10px;max-width:100%;background:white;border:1px solid #bac6dc;border-radius:6px;color:var(--navy);cursor:pointer}
-#period button[aria-pressed=true]{background:var(--blue);color:white}
-#markets a,#research a{color:var(--blue);text-decoration:underline}
-#markets p,#impact,#markets details,#downloads,#rates{font-size:14px;line-height:1.75}
-#compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
-#compare b,#compare small{display:block}#compare b{font-size:21px;color:var(--navy)}
-#plot svg{width:100%;display:block;touch-action:pan-y}
-#reading{color:var(--blue);margin-top:14px;min-height:26px;font-variant-numeric:tabular-nums}
-#downloads{justify-content:flex-start;gap:6px 18px;margin:12px 0}
-#markets summary{cursor:pointer;padding:10px 0;color:var(--blue)}
-#markets details>div{overflow:auto;max-height:335px}
-#markets td,#research td{white-space:nowrap}
-#research{overflow:auto}
-#impact p{margin:6px 0}
-</style></head><body><div class="mast"><div class="shell">INSURANCE INSIGHT　/　INDEPENDENT GLOBAL RESEARCH DESK</div></div>
-<header class="hero"><div class="shell"><div class="kicker">GLOBAL INSURANCE · FINANCE · HEALTHCARE · LONGEVITY</div><h1>全球保险金融研究中心</h1><p>从宏观利率到保险定价，从医疗支付到养老财富管理。</p></div></header>
-<nav class="nav"><div class="shell navin"><a href="#overview">研究总览</a><a href="#markets">宏观与利率</a><a href="#insurance">保险市场</a><a href="#health">医疗康养</a><a href="#news">每日行业新闻</a><a href="#reports">日报与周报</a><a href="#method">数据口径</a></div></nav>
-<main class="shell"><section id="overview" class="section overview"><div class="panel lead"><div class="kicker">THE RESEARCH DESK</div><h2>不只追踪市场变化，更解释它如何影响保险。</h2><p>聚焦中国大陆、香港及全球市场。数据标注日期、口径与来源；新闻说明事件本身及其对保险经营、产品设计和家庭资产配置的影响。</p><a class="btn" href="#news">阅读最新行业新闻 ↓</a></div><div class="panel"><div class="num">PLATFORM STATUS</div><h3>研究平台建设状态</h3><p class="muted"><b>已上线：</b>利率历史库、数据下载、新闻栏目。<br><b>建设中：</b>历史公告补录、新闻原文核验与报告归档。<br><b>原则：</b>未取得的数据明确标缺，不用演示值填充。</p></div></section>
-<section id="markets" class="section">
-<div class="head"><div><div class="num">01 / MARKET DASHBOARD</div><h2>中国核心利率历史数据库</h2></div><p id="asof"></p></div>
-<div class="panel" id="rates">
-<div class="tools"><select id="series" aria-label="指标"></select><div id="period" aria-label="图表区间"></div></div>
-<p id="basis"></p><div id="compare"></div>
-<div id="reading" role="status">正在读取观测记录…</div>
-<div id="plot"></div>
-<p id="origin"></p><div id="impact"></div>
-<details><summary>区间内的原始记录与出处</summary><div id="records"></div></details>
-</div>
-<div class="panel" style="margin-top:14px">
-<h3>发行与监管事件</h3>
-<p>单次观测只展示记录。发行期结束不代表实际售罄，历史监管上限不可当作现行报价。</p>
-<details><summary>工行个人大额存单 · 按客群与门槛区分</summary><div id="cd"></div></details>
-<details><summary>预定利率与最低保证利率上限 · 按生效日</summary><div id="caps"></div></details>
-<details><summary>定价制度调整 · 按生效日</summary><div id="rules"></div></details>
-<h3>下载数据</h3><div id="downloads"></div>
-<a href="data/manifest.json">覆盖率与无观测月份</a> · <a href="https://github.com/FANSIF/insurance-insight/blob/main/QUALITY.md">来源、核验与缺口</a> · <a href="https://github.com/FANSIF/insurance-insight/actions/workflows/update-china-rates.yml">运行日志</a>
-</div></section>
-<script defer src="rates.js"></script>
-<section id="insurance" class="section"><div class="head"><div><div class="num">02 / INSURANCE INTELLIGENCE</div><h2>保险市场与产品定价</h2></div><p>内地为主线，香港与全球作对照</p></div><div class="grid3"><div class="panel pillar"><div class="num">MAINLAND CHINA</div><h3>内地寿险与健康险</h3><p>预定利率、分红实现率、万能险结算利率、险企投资收益、偿付能力及监管政策。</p></div><div class="panel pillar"><div class="num">HONG KONG</div><h3>香港保险市场</h3><p>长期业务、新单保费、分红实现率、美元保单、汇率风险与跨境投保合规。</p></div><div class="panel pillar"><div class="num">GLOBAL</div><h3>全球保险与再保险</h3><p>主要市场利率、资本监管、再保险定价、国际保险集团业绩及风险趋势。</p></div></div><div class="panel" style="margin-top:14px"><h3>普通型人身保险预定利率研究值</h3><p>按中国保险行业协会公告日记录。研究值与监管上限分开统计。</p><div id="research"></div></div></section>
-<section id="health" class="section"><div class="head"><div><div class="num">03 / HEALTHCARE & LONGEVITY</div><h2>医疗支付与养老康养</h2></div><p>从医疗费用风险延伸到长期照护</p></div><div class="grid3"><div class="panel pillar"><div class="num">MEDICAL INSURANCE</div><h3>商业医疗险与医疗服务</h3><p>百万医疗、中高端及高端医疗；免赔额、续保、医院网络、直付、创新药械与TPA能力。</p></div><div class="panel pillar"><div class="num">HEALTHCARE SYSTEM</div><h3>医保与医疗前沿</h3><p>医保支付改革、DRG/DIP、医保目录外费用、CAR-T及创新疗法可及性、商保支付衔接。</p></div><div class="panel pillar"><div class="num">RETIREMENT & CARE</div><h3>养老与长期护理</h3><p>养老社区入住权益、费用、医养结合、居家养老、长护险及商业护理保险。</p></div></div></section>
-<section id="news" class="section"><div class="head"><div><div class="num">04 / NEWSROOM</div><h2>每日行业新闻与事件追踪</h2></div><p>新闻事实 · 原始来源 · 保险影响</p></div><div class="newsroom"><div class="eyebrow">NEWSROOM · 2026-12-22</div><h2>保险与康养行业要闻</h2><p class="muted">优先收录会影响产品定价、客户保障、医疗服务、养老需求及行业经营的具体事件。每条附原文入口与业务解读。</p>
-<div class="newsitem"><div class="tag">医疗保障 · 今日</div><h3>国家医保局发布CAR-T细胞治疗医疗服务价格项目并纳入医保支付</h3><p>12月22日行业快讯称，医保部门发布CAR-T相关医疗服务价格项目并同步纳入医保支付范围，涉及治疗评估、回输及样本冷冻存储等环节。具体支付类别、适用地区和执行细则仍需以医保局正式通知为准。</p><p><b>保险影响：</b>关注创新疗法的费用边界、医保支付衔接及商业健康险对医保目录外药械和治疗服务的补充责任。对高端医疗险，还需核对细胞治疗是否属于责任范围、指定医院及事前授权要求。</p><a href="https://www.insurance-hot.com/daily?lang=zh&view=rolling" target="_blank">查看当日新闻及原文出处 →</a></div>
-<div class="newsitem"><div class="tag">商业健康险 · 12月15日</div><h3>医保商保同步结算范围有望逐步扩大</h3><p>2026年全国医疗保障工作会议提出支持商业健康险与基本医保衔接互补，支持职工医保个人账户购买符合条件的商业健康险，鼓励扩大医保目录外合理医疗费用保障，并逐步扩大医保商保同步结算范围。</p><p><b>保险影响：</b>有利于改善商保理赔体验和支付衔接，但落地仍取决于地方平台、产品责任和医院结算系统。客户沟通可关注“医保外合理费用”和创新药械保障，而不能笼统承诺所有自费项目均可报销。</p><a href="https://www.xinhuanet.com/20261215/2f5a5123c9f14f33a1487ec041a9a088/c.html" target="_blank">新华社原文 →</a></div>
-<div class="newsitem"><div class="tag">养老金融 · 12月21日</div><h3>广东探索养老金融、长期护理险与社区服务协同</h3><p>南方日报报道，广东长期护理保险覆盖广州、梅州等地，广州参保人数超过1300万人，累计超过13万人享受待遇；报道还提及商业长期护理保险产品供给和养老金融社区服务站探索。</p><p><b>保险影响：</b>养老规划不应只谈养老金领取，还要把失能后的照护服务、长期护理现金流和社区资源纳入家庭风险评估。需区分政策性长护险待遇与商业护理险合同责任。</p><a href="https://epaper.nfnews.com/nfdaily/html/202612/21/content_10189386.html?origin=4" target="_blank">南方日报原文 →</a></div>
-<div class="newsitem"><div class="tag">行业监管 · 12月21日</div><h3>人身保险销售人员销售能力资质分级制度将于2027年实施</h3><p>行业新闻汇总显示，中国保险行业协会已部署人身保险销售能力资质分级工作，相关自律规范拟自2027年1月1日起实施。</p><p><b>保险影响：</b>代理人专业能力、培训记录和销售适当性将更受重视。建议提前整理专业资质、产品培训和客户需求分析流程。具体分级标准及实施要求应以协会正式规范为准。</p><a href="https://www.insurance-hot.com/channels/sector" target="_blank">查看行业报道与协会文件线索 →</a></div>
-<div class="newsitem"><div class="tag">香港保险 · 12月17日</div><h3>香港长期业务新单保费增长，跨境保单合规议题受关注</h3><p>行业评论援引香港保监局数据称，2026年上半年香港长期业务新单保费为2752亿港元，同比增长58.4%，并讨论内地居民赴港投保及跨境招揽的合规风险。</p><p><b>保险影响：</b>香港保险需求增长不等于内地居民可在境内被无牌招揽。客户赴港投保应关注签约地点、销售主体、缴费路径、汇率、保单币种及后续理赔服务，并遵守两地监管要求。</p><a href="https://cj.sina.com.cn/articles/view/6889534346/19aa5f38a001025l8v?finpagefr=p_103" target="_blank">阅读行业评论及数据出处 →</a></div>
-<div class="newsitem"><div class="tag">公司经营与偿付能力 · 12月21日</div><h3>招商仁和人寿获批发行不超过11亿元资本补充债券</h3><p>行业快讯称，公司获批发行不超过11亿元的10年期可赎回资本补充债券；同日另有反洗钱处罚报道。融资额度、债券条款及处罚事项应分别以监管批复和央行处罚公告核实。</p><p><b>保险影响：</b>资本补充工具有助于改善资本缓冲，但不能单凭获批发债判断偿付能力已经改善。分析险企时应同时看核心/综合偿付能力充足率、风险综合评级、净资产及业务结构。</p><a href="https://www.insurance-hot.com/daily?lang=zh&view=rolling" target="_blank">查看行业快讯及原始出处 →</a></div>
-<div class="warning"><b>核验说明：</b>本版是首批新闻内容，部分条目来自行业新闻汇总或媒体转述，已在正文标出待核实事项；未取得监管原始文件的，不将二手摘要写成监管定论。后续日报将逐条补充原始公告、发布日期、数字口径和状态。</div></div></section>
-<section id="reports" class="section"><div class="head"><div><div class="num">05 / RESEARCH & REPORTS</div><h2>日报、周报与专题研究</h2></div><p>建立可追溯的研究档案</p></div><div class="grid3"><div class="panel pillar"><div class="num">DAILY BRIEFING</div><h3>全球金融保险每日快报</h3><p>重点新增新闻、监管动态、市场变化及即时业务影响。自动归档尚未接通。</p></div><div class="panel pillar"><div class="num">WEEKLY REVIEW</div><h3>全球金融保险康养周报</h3><p>新闻精选、3–5篇深度专题、核心利率图表与历史对照。自动归档尚未接通。</p></div><div class="panel pillar"><div class="num">DEEP DIVE</div><h3>专题研究</h3><p>医疗TPA、香港保险、分红险、养老社区及家庭资产配置。</p></div></div></section>
-<section id="method" class="section"><div class="head"><div><div class="num">06 / DATA GOVERNANCE</div><h2>数据口径与研究纪律</h2></div><p>准确优先于完整，好看不能代替核验</p></div><div class="panel"><table class="table"><tr><th>要求</th><th>执行标准</th></tr><tr><td>来源</td><td>监管机构、央行、交易中心、行业协会、公司公告及原始报告优先</td></tr><tr><td>时间</td><td>标注统计日期与发布日期，不混用日度、月度、季度口径</td></tr><tr><td>历史序列</td><td>保留原始观测点；非连续数据不插值、不伪造</td></tr><tr><td>新闻</td><td>区分原始公告、权威媒体、行业转述，注明核验状态</td></tr><tr><td>业务解读</td><td>说明影响路径与适用边界，不把相关性写成因果</td></tr></table><p class="muted">利率图表读取核验后的 CSV。工作日运行采集任务，公告类指标随原文更新。新闻与报告单独维护。</p></div></section>
-</main><footer class="footer"><div class="shell"><b>INSURANCE INSIGHT</b>　全球保险金融 · 医疗健康 · 养老康养研究<br>仅作研究参考，不构成投资或保险产品建议。</div></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>INSURANCE INSIGHT｜全球保险金融研究</title>
+    <style>
+      #markets .tools,
+      #period,
+      #downloads {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      #markets select,
+      #period button {
+        font: inherit;
+        padding: 7px 10px;
+        max-width: 100%;
+        background: white;
+        border: 1px solid #bac6dc;
+        border-radius: 6px;
+        color: var(--navy);
+        cursor: pointer;
+      }
+      #period button[aria-pressed="true"] {
+        background: var(--blue);
+        color: white;
+      }
+      #markets a,
+      #research a {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      #markets p,
+      #impact,
+      #markets details,
+      #downloads,
+      #rates {
+        font-size: 14px;
+        line-height: 1.75;
+      }
+      #compare {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+        gap: 10px;
+      }
+      #compare b,
+      #compare small {
+        display: block;
+      }
+      #compare b {
+        font-size: 21px;
+        color: var(--navy);
+      }
+      #plot svg {
+        width: 100%;
+        display: block;
+        touch-action: pan-y;
+      }
+      #reading {
+        color: var(--blue);
+        margin-top: 14px;
+        min-height: 26px;
+        font-variant-numeric: tabular-nums;
+      }
+      #downloads {
+        justify-content: flex-start;
+        gap: 6px 18px;
+        margin: 12px 0;
+      }
+      #markets summary {
+        cursor: pointer;
+        padding: 10px 0;
+        color: var(--blue);
+      }
+      #markets details > div {
+        overflow: auto;
+        max-height: 335px;
+      }
+      #markets td,
+      #research td {
+        white-space: nowrap;
+      }
+      #research {
+        overflow: auto;
+      }
+      #impact p {
+        margin: 6px 0;
+      }
+      :root {
+        --navy: #112942;
+        --blue: #155aa5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--navy);
+        font:
+          16px/1.65 system-ui,
+          sans-serif;
+        background: #f4f6f8;
+      }
+      main,
+      header {
+        width: min(1050px, 92%);
+        margin: auto;
+      }
+      header,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      header {
+        padding: 24px 0;
+        border-bottom: 1px solid #cbd4dc;
+      }
+      header strong {
+        font: bold 21px Georgia;
+        letter-spacing: 1px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav a {
+        font-size: 15px;
+      }
+      a:hover,
+      nav [aria-current] {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      main {
+        padding: 32px 0 70px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.35;
+        margin: 10px 0;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 44px);
+      }
+      p,
+      small,
+      #asof {
+        color: #506279;
+      }
+      #asof {
+        font-size: 14px;
+      }
+      .panel,
+      #focus a {
+        display: block;
+        background: white;
+        border: 1px solid #dde3ea;
+        padding: clamp(14px, 3vw, 30px);
+        border-radius: 8px;
+        margin: 16px 0;
+      }
+      #focus {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      #focus b {
+        display: block;
+        font: 38px/1.6 Georgia;
+        color: var(--blue);
+      }
+      #focus a:first-child {
+        background: #112942;
+        color: white;
+      }
+      #focus a:first-child b,
+      #focus a:first-child small {
+        color: #bce5ff;
+      }
+      #focus a:hover {
+        text-decoration: none;
+        border-color: var(--blue);
+      }
+      #focus span {
+        display: block;
+        margin-top: 18px;
+        font-size: 14px;
+      }
+      .action,
+      #downloads a {
+        display: inline-block;
+        color: var(--blue);
+        border-bottom: 1px solid;
+        margin-right: 12px;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 8px;
+        border-bottom: 1px solid #dae2ec;
+      }
+      #extras details > div {
+        overflow: auto;
+        max-height: 300px;
+      }
+      details {
+        margin: 12px 0;
+      }
+      #downloads a {
+        padding: 8px 0;
+      }
+      select {
+        min-width: 0;
+      }
+      @media (max-width: 720px) {
+        #focus {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        #focus a {
+          margin: 0;
+        }
+        nav {
+          gap: 12px;
+        }
+        #focus b {
+          font-size: 30px;
+        }
+        #focus span {
+          margin-top: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#overview"><strong>INSURANCE INSIGHT</strong></a>
+      <nav>
+        <a href="#overview">首页</a><a href="#insurance">保险定价</a
+        ><a href="#markets">核心利率</a><a href="#bank">银行与储蓄</a
+        ><a href="#fund">固收理财</a><a href="#download">下载中心</a>
+      </nav>
+    </header>
+    <main>
+      <div id="asof" role="status">正在核对数据库…</div>
+      <section id="overview" hidden>
+        <h1>影响寿险的三项关键利率</h1>
+        <p>从产品定价到长期投资，点击指标查看历史走势和原始出处。</p>
+        <div id="focus"></div>
+        <p>
+          研究值按协会公告发布，国债显示最新日值，历史图取已结束月份的最后有效交易日。
+        </p>
+        <a class="action" download href="data/insurance-focus.csv"
+          >下载精选历史 CSV</a
+        ><a class="action" href="#download">全部数据与更新说明 →</a>
+      </section>
+      <section id="markets" hidden>
+        <h2 id="heading"></h2>
+        <p id="intro"></p>
+        <div class="panel" id="rates">
+          <div class="tools">
+            <select id="series" aria-label="指标"></select>
+            <div id="period" aria-label="图表区间"></div>
+          </div>
+          <p id="basis"></p>
+          <div id="compare"></div>
+          <div id="reading" role="status">正在读取观测记录…</div>
+          <div id="plot"></div>
+          <p id="origin"></p>
+          <div id="impact"></div>
+          <details>
+            <summary>区间内的原始记录与出处</summary>
+            <div id="records"></div>
+          </details>
+        </div>
+        <div id="extras" class="panel" hidden>
+          <div id="bankInfo">
+            <h3>大额存单档案</h3>
+            <p>
+              仅收录工行 2022
+              年六期说明书，起存门槛因客群而异，无法据此判断当前在售产品。
+            </p>
+            <details>
+              <summary>工行个人大额存单 · 按客群与门槛区分</summary>
+              <div id="cd"></div>
+            </details>
+          </div>
+          <div id="insInfo">
+            <h3>保险定价监管档案</h3>
+            <p>研究值是定价参考。下列历史上限不代表现行产品报价。</p>
+            <details>
+              <summary>研究值与协会公告</summary>
+              <div id="research"></div>
+            </details>
+            <details>
+              <summary>预定利率与最低保证利率上限 · 按生效日</summary>
+              <div id="caps"></div>
+            </details>
+            <details>
+              <summary>定价制度调整 · 按生效日</summary>
+              <div id="rules"></div>
+            </details>
+          </div>
+        </div>
+        <a class="action" id="related" download>下载本表 CSV</a
+        ><a class="action" href="#download">下载中心 →</a>
+      </section>
+      <section id="download" hidden>
+        <h1>数据下载中心</h1>
+        <div class="panel">
+          <h3>历史数据</h3>
+          <a class="action" download href="data/insurance-focus.csv"
+            >保险精选 · 月末国债与研究值 CSV</a
+          >
+          <a class="action" download href="data/china-rates.zip"
+            >完整数据库 · 10 张表及核验清单 ZIP</a
+          >
+          <div id="downloads"></div>
+        </div>
+        <div class="panel">
+          <h3>数据什么时候更新？</h3>
+          <p>
+            计划每周一至周五北京时间 19:40
+            检查。通过核验后才发布，实际执行时间见运行日志。
+          </p>
+          <p>
+            国债按交易日更新，LPR
+            按公布日记录。存款看挂牌调整，储蓄国债看发行公告，研究值看协会发布，理财按产品净值披露。大额存单、监管文件和新增理财产品需要人工补录。
+          </p>
+          <a href="data/manifest.json">覆盖率与无观测月份</a> ·
+          <a
+            href="https://github.com/FANSIF/insurance-insight/blob/main/QUALITY.md"
+            >来源、核验与缺口</a
+          >
+          ·
+          <a
+            href="https://github.com/FANSIF/insurance-insight/actions/workflows/update-china-rates.yml"
+            >运行日志</a
+          >
+        </div>
+      </section>
+    </main>
+    <script defer src="rates.js"></script>
+  </body>
+</html>

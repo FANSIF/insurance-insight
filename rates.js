@@ -141,24 +141,43 @@ function render() {
               : "savings"
         ];
   const num = (d) => Number(d.slice(0, 4)) * 12 + Number(d.slice(5, 7));
-  const a = all.filter((r) => !period || num(last.date) - num(r.date) < period);
+  const deposit = k.startsWith("ICBC");
+  const end = deposit ? asOf : last.date;
+  const file = Object.keys(data).find((f) => data[f].includes(last));
+  el("related").href = "data/" + file + ".csv";
+  el("related").textContent = "下载" + files[file] + " CSV";
+  const a = all.filter((r) => !period || num(end) - num(r.date) < period);
   const daily = data.china_govt_bond_daily.findLast((r) => r.indicator === k);
   el("basis").textContent =
     (last.start_nav ? k + " · " : "") +
     basis[0] +
     (daily ? " 最新日值 " + daily.date + " · " + daily.value + "%。" : "") +
-    " 区间截至该序列末次观测，连线仅指示变化方向。";
+    (deposit
+      ? " 按数据库日期回看，列出当时适用版本的生效日。连线只连接公告，期间利率未逐日变化。"
+      : " 区间截至该序列末次观测，连线仅指示变化方向。");
   el("compare").innerHTML = [0, 1, 3, 5]
     .map((n) => {
-      const r = all.findLast((r) => num(r.date) === num(last.date) - 12 * n);
+      const target = String(+end.slice(0, 4) - n) + end.slice(4);
+      const r = deposit
+        ? all.findLast((r) => r.date <= target)
+        : all.findLast((r) => num(r.date) === num(last.date) - 12 * n);
       return (
         "<div>" +
-        (n ? n + "年前同月" : daily ? "最新月末" : "末次观测") +
+        (deposit
+          ? n
+            ? n + "年前"
+            : "挂牌年利率"
+          : n
+            ? n + "年前同月"
+            : daily
+              ? "最新月末"
+              : "末次观测") +
         "<b>" +
         (r ? r.value + "%" : "—") +
         "</b><small>" +
         (r
-          ? (r.start_date ? r.start_date + " 至 " : "") + r.date
+          ? (deposit ? "生效 " : r.start_date ? r.start_date + " 至 " : "") +
+            r.date
           : "当月无记录") +
         "</small></div>"
       );
@@ -192,6 +211,15 @@ function render() {
       期末累计净值: "end_nav",
     });
   table("records", a.slice().reverse(), { ...fields, 原文: "link" });
+  if (!a.length) {
+    el("plot").replaceChildren();
+    el("reading").textContent =
+      "区间内无新挂牌记录，最近一次生效于 " +
+      last.date +
+      "，可切换至全部历史。";
+    el("origin").innerHTML = link(last);
+    return;
+  }
   const w = Math.max(250, el("plot").clientWidth),
     h = 255,
     start = 62,
@@ -332,7 +360,6 @@ async function init() {
       .flatMap(([, a]) => a.filter((r) => r.indicator === k));
     if (rows.length) {
       groups[k] = rows;
-      el("series").add(new Option(name, k));
     }
   }
   for (const n of [12, 24, 36, 0]) {
@@ -355,7 +382,13 @@ async function init() {
     销售状态: "sale_status",
     公告: "link",
   });
-  table("rules", data.insurance_pricing_rules, {公布: "published", 生效: "date", 制度原文: "value", 说明: "notes", 原文: "link"});
+  table("rules", data.insurance_pricing_rules, {
+    公布: "published",
+    生效: "date",
+    制度原文: "value",
+    说明: "notes",
+    原文: "link",
+  });
   table("caps", data.insurance_pricing_history, {
     公布: "published",
     生效: "date",
@@ -368,11 +401,107 @@ async function init() {
     研究值: (r) => r.value + "%",
     原文: "link",
   });
-  el("series").onchange = render;
-  window.addEventListener("resize", render);
-  render();
+  asOf = manifest.as_of;
+  start();
 }
+const topics = {
+  insurance: [
+    "保险定价",
+    "从协会研究值看普通型人身险定价方向。实际保证利益以合同为准。",
+    ["RESEARCH"],
+  ],
+  markets: [
+    "核心利率",
+    "优先看长期国债与寿险定价，再看贷款利率变化。",
+    ["CGB30", "CGB10", "RESEARCH", "LPR5+", "LPR1"],
+  ],
+  bank: [
+    "银行与储蓄",
+    "比较家庭储蓄选择时，需同时考虑期限、提前支取和购买条件。",
+    ["ICBC3", "ICBC1", "ICBC5", "E3", "E5", "P3", "P5"],
+  ],
+  fund: [
+    "固收理财",
+    "中银理财四只产品的相邻净值区间表现，未经年化，不能代表全行业。",
+    ["CYQ1MA", "CYQ3MA", "WFCZRK02A", "WFZQMBY2528"],
+  ],
+};
+let asOf;
+function route() {
+  const [key, code] = location.hash.slice(1).split("/");
+  const topic = Object.hasOwn(topics, key) ? topics[key] : null;
+  const page = topic ? key : key === "download" ? key : "overview";
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.hash === "#" + page) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  el("overview").hidden = page !== "overview";
+  el("download").hidden = page !== "download";
+  el("markets").hidden = !topic;
+  document.title =
+    (topic ? topic[0] : page === "overview" ? "首页" : "数据下载") +
+    "｜INSURANCE INSIGHT";
+  if (topic) {
+    const [title, desc, keys] = topic;
+    el("heading").textContent = title;
+    el("intro").textContent = desc;
+    el("series").replaceChildren(...keys.map((k) => new Option(names[k], k)));
+    el("series").value = keys.includes(code) ? code : keys[0];
+    el("extras").hidden = !["insurance", "bank"].includes(page);
+    el("bankInfo").hidden = page !== "bank";
+    el("insInfo").hidden = page !== "insurance";
+    document.querySelectorAll("details").forEach((d) => (d.open = false));
+    period = page === "bank" ? 36 : 12;
+    render();
+  }
+  window.scrollTo(0, 0);
+}
+function start() {
+  el("focus").innerHTML = [
+    ["RESEARCH", "insurance", "定价参考", "观察新产品定价方向"],
+    ["CGB30", "markets", "长期资产", "关注长久期负债匹配"],
+    ["CGB10", "markets", "市场基准", "判断再投资收益压力"],
+  ]
+    .map(([k, page, title, desc]) => {
+      const r =
+        k === "RESEARCH"
+          ? groups[k].at(-1)
+          : data.china_govt_bond_daily.findLast((x) => x.indicator === k);
+      return (
+        '<a href="#' +
+        page +
+        "/" +
+        k +
+        '"><small>' +
+        title +
+        "</small><h3>" +
+        names[k] +
+        "</h3><b>" +
+        r.value +
+        "%</b><small>" +
+        r.date +
+        "</small><span>" +
+        desc +
+        " →</span></a>"
+      );
+    })
+    .join("");
+  el("series").onchange = () => {
+    history.replaceState(
+      null,
+      "",
+      location.hash.split("/")[0] + "/" + el("series").value,
+    );
+    render();
+  };
+  window.addEventListener("resize", () => {
+    if (!el("markets").hidden) render();
+  });
+  window.addEventListener("hashchange", route);
+  route();
+}
+
 init().catch((e) => {
-  el("reading").textContent = "读取失败 · " + e.message;
+  el("asof").textContent = "读取失败 · " + e.message;
   console.error(e);
 });
