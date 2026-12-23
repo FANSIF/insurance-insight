@@ -284,7 +284,7 @@
       }
       #desk {
         display: grid;
-        grid-template-columns: 1.12fr 1fr;
+        grid-template-columns: 1fr;
         gap: 24px;
         margin: 18px 0;
       }
@@ -330,32 +330,56 @@
         font-size: 14px;
         margin: 10px 0;
       }
+
+      #focus {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 16px 0;
+        gap: 16px;
+      }
       #focus a {
         display: grid;
-        grid-template-columns: 1fr auto auto;
-        align-items: center;
-        gap: 3px 10px;
-        padding: 10px 0;
-        border-bottom: 1px solid #dae3e8;
-        font-size: 14px;
+        gap: 6px;
+        border-left: 2px solid #dce5eb;
+        padding: 0 12px;
       }
-      #focus small {
-        grid-column: 1/-1;
-        font-size: 12px;
+      #focus a:last-child {
+        border-color: #958250;
+      }
+      #focus .movement {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        white-space: nowrap;
+        color: #53667a;
       }
       #focus b {
-        font-size: 18px;
+        font-size: 24px;
+        color: var(--navy);
       }
-      #focus span {
-        min-width: 78px;
-        text-align: right;
-        font-weight: 600;
+      #focus strong {
+        font-size: 19px;
       }
       #focus .down {
-        color: #08726a;
+        color: #00705c;
       }
       #focus .up {
-        color: #aa4522;
+        color: #b33c20;
+      }
+      #focus small {
+        font-size: 13px;
+      }
+      #watch #takeaway {
+        background: #eef5fa;
+        padding: 10px;
+        color: var(--navy);
+        font-size: 15px;
+      }
+      #watch .action {
+        margin-left: 10px;
+      }
+      #watch br {
+        display: none;
       }
       #overview select {
         font: inherit;
@@ -403,12 +427,78 @@
         nav a {
           font-size: 14px;
         }
+
+        #focus {
+          grid-template-columns: 1fr;
+          gap: 0;
+          margin: 8px 0;
+        }
         #focus a {
-          gap: 3px 5px;
+          grid-template-columns: 1fr auto;
+          gap: 2px;
+          padding: 9px 0;
+          border-left: none;
+          border-top: 1px solid #dce5eb;
+          font-size: 14px;
+        }
+        #focus strong {
+          font-size: 15px;
+        }
+        #focus small,
+        #focus .movement {
+          grid-column: 1/-1;
         }
         #focus b {
-          font-size: 16px;
+          font-size: 20px;
         }
+        #watch .action {
+          margin: 4px 0 0;
+        }
+        #watch br {
+          display: block;
+        }
+        #watch #bondDate {
+          font-size: 15px;
+        }
+        #desk {
+          margin-top: 10px;
+        }
+        #overview h1 {
+          font-size: 21px;
+        }
+      }
+      .plain {
+        background: #edf6f5;
+        color: #112942;
+        padding: 12px 16px;
+        border-left: 3px solid #19776c;
+        margin: 12px 0;
+      }
+      .plain summary {
+        font-weight: 600;
+        cursor: pointer;
+        line-height: 1.65;
+      }
+      #lead .plain p,
+      #lead .plain small {
+        color: #253f52;
+      }
+      .story .plain summary {
+        padding: 0;
+      }
+      .story .plain summary:after {
+        content: "";
+      }
+      .story .plain summary:before,
+      #lead .plain summary:before {
+        content: "＋ ";
+      }
+      .story .plain[open] summary:before,
+      #lead .plain[open] summary:before {
+        content: "− ";
+      }
+      #lead .plain summary {
+        list-style: none;
       }
     </style>
   </head>
@@ -426,14 +516,12 @@
       <div id="asof" role="status">正在核对数据库…</div>
       <section id="overview" hidden>
         <div class="newshead">
-          <h1>保险研究简报</h1>
-          <small id="edition"></small>
+          <h1 id="moves" aria-live="polite">利率变化</h1>
         </div>
         <div id="desk">
-          <article id="lead">正在核对新闻来源…</article>
           <section id="watch">
             <div class="newshead">
-              <h2>寿险定价与长端利率</h2>
+              <h2 id="bondDate">国债收益率</h2>
               <select id="baseline" aria-label="国债比较基准">
                 <option value="day">较前一交易日</option>
                 <option value="month">较上月末</option>
@@ -449,9 +537,11 @@
               >下载月末国债与研究值 ↓</a
             >
           </section>
+          <article id="lead">正在核对新闻来源…</article>
         </div>
         <div class="newshead">
           <h2>还值得关注</h2>
+          <small id="edition"></small>
           <select id="preferred" aria-label="优先阅读主题">
             <option value="">综合精选</option></select
           ><a href="#news" class="action">全部情报 →</a>
@@ -460,6 +550,13 @@
       </section>
       <section id="news" hidden>
         <h1>保险情报</h1>
+        <p>
+          展开新闻，点击「大白话解读」或「背景知识」。<a
+            class="action"
+            href="#news/social-financing"
+            >示例 · 读懂央行社融报告 →</a
+          >
+        </p>
         <p id="newsStatus" role="status">正在读取公告…</p>
         <div id="filters">
           <input
@@ -579,7 +676,7 @@
         </div>
       </section>
     </main>
-    <script defer src="news.js"></script>
-    <script defer src="rates.js"></script>
+    <script defer src="news.js?v=plain1"></script>
+    <script defer src="rates.js?v=moves1"></script>
   </body>
 </html>

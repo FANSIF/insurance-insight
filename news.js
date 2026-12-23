@@ -20,6 +20,34 @@
       items.length +
       " 条归档" +
       (failed.length ? "　·　未能更新 " + failed.join("、") : "");
+    function explain(r) {
+      const panel = node("details", null, "plain");
+      panel.append(
+        node(
+          "summary",
+          r.plain ? "大白话解读 · " + r.plain[0] : "背景知识 · " + category(r),
+        ),
+      );
+      const lines = r.plain
+        ? r.plain.slice(1)
+        : [
+            {
+              macro:
+                "看经济数据先问三件事。是总余额还是本期新增？比的是上个月还是去年同期？变化的是融资数量还是利率？",
+              care: "护理保障通常关注能否独立完成日常活动。领取条件、评估标准和给付期限要分开看。",
+              medical:
+                "就医费用里，医保统筹报销、个人账户付款和现金自付是不同项目。先看结算单，再查商业险能报哪些费用。",
+              drug: "药品获批上市、进入医院采购平台、纳入支付范围是不同环节。判断能否理赔时要查具体保单。",
+              rule: "研究值是行业定价参考，监管上限约束适用产品的定价。已买保单的保证利益要看合同。重点核对生效日及新旧产品适用范围。",
+              hk: "跨境保险要区分缴费、领取和实际消费的币种，汇率变化会影响最终购买力。",
+              capital:
+                "保费收入表示收进多少保费，利润还要扣除赔付、费用等。两者都不能直接用来推算保单分红。",
+            }[r.topic],
+          ];
+      if (!r.plain) panel.append(node("small", "通用概念，尚未逐篇解读。"));
+      for (const line of lines) panel.append(node("p", line));
+      return panel;
+    }
     function story(r) {
       const [label, , , industry, client, adviser] = topics[r.topic];
       const card = node("details", null, "story");
@@ -33,6 +61,7 @@
       if (r.brief) body.append(node("p", r.brief));
       else if (r.topic !== "rule")
         body.append(node("small", "仅摘录发布标题，详情请查原文。"));
+      body.append(explain(r));
       const a = node("a", "查看原文 ↗", "action");
       const url = new URL(r.url);
       if (url.protocol !== "https:") throw Error("来源地址异常");
@@ -104,7 +133,7 @@
       link.href = top.url;
       link.target = "_blank";
       link.rel = "noopener";
-      lead.append(link);
+      lead.append(explain(top), link);
       const chosen = [],
         seen = new Set();
       const rest = recent.filter((r) => r !== top);
@@ -156,7 +185,7 @@
         (r) =>
           (!$("category").value || category(r) === $("category").value) &&
           r.date.startsWith($("months").value) &&
-          [r.title, r.source, r.brief, category(r)]
+          [r.title, r.source, r.brief, ...(r.plain || []), category(r)]
             .join(" ")
             .toLowerCase()
             .includes(q),
@@ -170,15 +199,40 @@
       filter();
     };
     $("filters").oninput = () => {
+      if (location.hash === "#news/social-financing")
+        history.replaceState(null, "", "#news");
       limit = 10;
       filter();
     };
     $("clear").onclick = () => {
+      if (location.hash === "#news/social-financing")
+        history.replaceState(null, "", "#news");
       for (const id of ["search", "months", "category"]) $(id).value = "";
       limit = 10;
       filter();
     };
-    filter();
+    function openReport() {
+      if (location.hash !== "#news/social-financing") {
+        filter();
+        return;
+      }
+      const report = items.find((r) => r.url.includes("2026121415432414320"));
+      if (!report) {
+        filter();
+        return;
+      }
+      $("category").value = $("months").value = "";
+      $("search").value = report.title;
+      filter();
+      $("stories")
+        .querySelectorAll("details")
+        .forEach((d) => (d.open = true));
+    }
+    window.addEventListener("hashchange", (e) => {
+      if (e.oldURL.endsWith("#news/social-financing")) $("clear").click();
+      if (location.hash === "#news/social-financing") openReport();
+    });
+    openReport();
   }
   load().catch((e) => {
     $("lead").textContent =

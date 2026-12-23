@@ -494,25 +494,39 @@ function start() {
         : k === "CGB30"
           ? "30年国债"
           : "10年国债";
-      a.innerHTML =
-        label +
-        "<b>" +
-        Number(last.value).toFixed(research ? 2 : 4) +
-        '%</b><span class="' +
-        (delta < 0 ? "down" : "up") +
-        '">' +
-        (delta === null
-          ? "无对照"
+      const format = (r) => Number(r.value).toFixed(research ? 2 : 4) + "%";
+      const direction =
+        delta === null
+          ? "暂无对照"
           : delta === 0
             ? "持平"
-            : (delta > 0 ? "+" : "") + delta.toFixed(2) + " 基点") +
-        "</span><small>" +
+            : (delta < 0 ? "↓ 下降 " : "↑ 上升 ") +
+              Math.abs(delta).toFixed(2) +
+              " 基点";
+      a.innerHTML =
+        "<span>" +
+        label +
+        (research ? " · 季度" : " · 收益率") +
+        '</span><strong class="' +
+        (delta < 0 ? "down" : delta > 0 ? "up" : "") +
+        '">' +
+        direction +
+        '</strong><div class="movement">' +
+        (prior ? format(prior) + "　→" : "") +
+        "<b>" +
+        format(last) +
+        "</b></div><small>" +
+        (prior ? prior.date + " → " : "") +
         last.date +
-        (prior ? "　对比 " + prior.date + "（" + prior.value + "%）" : "") +
         "　↗</small>";
+      if (k === "CGB30") el("bondDate").textContent = last.date + " 国债";
       el("focus").append(a);
     }
     const [long, ten] = changes;
+    const verb = (d) =>
+      d === null ? "暂无对照" : d < 0 ? "下降" : d > 0 ? "上升" : "持平";
+    el("moves").textContent =
+      "30年国债收益率" + verb(long) + "，10年期" + verb(ten);
     const spread = long - ten;
     el("takeaway").textContent =
       long === null || ten === null
