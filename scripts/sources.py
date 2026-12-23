@@ -32,7 +32,9 @@ def get(u):
     if not p.exists():
         for i in range(3):
             try:
-                if u.startswith(
+                # Retry transient bank timeouts using a different HTTPS stack.
+                alternate = i == 1 and u.startswith("https://papi.icbc.com.cn/")
+                if not alternate and u.startswith(
                     ("https://papi.icbc.com.cn/", "https://www.ccb.com/")
                 ) and os.getenv("BANK_GET"):
                     result = subprocess.run(
@@ -42,14 +44,17 @@ def get(u):
                         raise RuntimeError(result.stderr.decode(errors="replace"))
                     content = result.stdout
                 else:
-                    r = requests.get(u, timeout=25)
+                    r = requests.get(u, timeout=25, allow_redirects=not alternate)
+                    if alternate and r.status_code != 200:
+                        raise RuntimeError(f"ICBC HTTP {r.status_code}")
                     r.raise_for_status()
                     content = r.content
                 if not content:
                     raise ValueError("empty response")
                 p.write_bytes(content)
                 break
-            except Exception:
+            except Exception as exc:
+                print(f"{u} 第 {i+1} 次请求失败 {exc}", flush=True)
                 if i == 2:
                     raise
                 time.sleep(i + 1)
