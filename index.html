@@ -245,15 +245,87 @@
           margin-top: 4px;
         }
       }
+
+      .story {
+        border-top: 1px solid #d6dee7;
+        margin: 0;
+      }
+      .story summary {
+        list-style: none;
+        cursor: pointer;
+        position: relative;
+        padding: 14px 32px 14px 0;
+      }
+      .story summary::-webkit-details-marker {
+        display: none;
+      }
+      .story summary:after {
+        content: "＋";
+        position: absolute;
+        right: 4px;
+        top: 22px;
+        color: var(--blue);
+      }
+      .story[open] summary:after {
+        content: "−";
+      }
+      .story strong {
+        display: block;
+        line-height: 1.55;
+        margin-top: 4px;
+      }
+      .story summary:hover strong,
+      .story[open] strong {
+        color: var(--blue);
+      }
+      .story > div {
+        padding: 0 0 20px;
+        font-size: 15px;
+      }
+      .story p,
+      .story h4 {
+        margin: 8px 0;
+      }
+      .story h4 {
+        margin-top: 20px;
+      }
+      #filters,
+      .newshead {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .newshead {
+        justify-content: space-between;
+        margin-top: 32px;
+      }
+      #filters > *,
+      #more {
+        font: inherit;
+        color: inherit;
+        background: white;
+        border: 1px solid #cad5df;
+        padding: 9px;
+        border-radius: 5px;
+        min-width: 0;
+      }
+      #search {
+        flex: 1 1 235px;
+      }
+      #newsStatus {
+        overflow-wrap: anywhere;
+      }
     </style>
   </head>
   <body>
     <header>
       <a href="#overview"><strong>INSURANCE INSIGHT</strong></a>
       <nav>
-        <a href="#overview">首页</a><a href="#insurance">保险定价</a
-        ><a href="#markets">核心利率</a><a href="#bank">银行与储蓄</a
-        ><a href="#fund">固收理财</a><a href="#download">下载中心</a>
+        <a href="#overview">首页</a><a href="#news">保险情报</a
+        ><a href="#insurance">保险定价</a><a href="#markets">核心利率</a
+        ><a href="#bank">银行与储蓄</a><a href="#fund">固收理财</a
+        ><a href="#download">下载中心</a>
       </nav>
     </header>
     <main>
@@ -268,6 +340,48 @@
         <a class="action" download href="data/insurance-focus.csv"
           >下载精选历史 CSV</a
         ><a class="action" href="#download">全部数据与更新说明 →</a>
+
+        <div class="newshead">
+          <h2>近期保险情报</h2>
+          <a href="#news" class="action">全部新闻与档案 →</a>
+        </div>
+        <p>近30天精选 · 点击标题阅读解读与原文</p>
+        <div id="highlights">正在读取公告…</div>
+      </section>
+      <section id="news" hidden>
+        <h1>保险情报</h1>
+        <p id="newsStatus" role="status">正在读取公告…</p>
+        <div id="filters">
+          <input
+            id="search"
+            type="search"
+            placeholder="搜索标题、机构或摘要"
+            aria-label="搜索新闻"
+          /><select id="category" aria-label="主题">
+            <option value="">全部主题</option></select
+          ><select id="months" aria-label="月份">
+            <option value="">全部月份</option></select
+          ><button id="clear">重置</button>
+        </div>
+        <p id="matches" aria-live="polite"></p>
+        <div id="stories"></div>
+        <button id="more" hidden>加载更多</button>
+        <div class="panel">
+          <h3>收录范围</h3>
+          <p>
+            每天北京时间 08:17 和 18:17
+            计划检查国家医保局、人民银行、中国人寿及香港金管局的公开列表。按关键词筛选，并按标题或网址去重。首页结合发布时间、主题相关度和类别多样性精选。
+          </p>
+          <p>
+            保险监管栏目引用已核验的定价文件和协会研究值，未覆盖全部监管公告。香港市场动态仅覆盖金管局。阅读提示按主题生成，具体政策请以原文为准。
+          </p>
+          <a class="action" href="data/news.json" download>下载新闻档案</a
+          ><a
+            class="action"
+            href="https://github.com/FANSIF/insurance-insight/actions/workflows/news.yml"
+            >采集日志 ↗</a
+          >
+        </div>
       </section>
       <section id="markets" hidden>
         <h2 id="heading"></h2>
@@ -355,6 +469,7 @@
         </div>
       </section>
     </main>
+    <script defer src="news.js"></script>
     <script defer src="rates.js"></script>
   </body>
 </html>

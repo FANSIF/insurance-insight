@@ -430,18 +430,28 @@ let asOf;
 function route() {
   const [key, code] = location.hash.slice(1).split("/");
   const topic = Object.hasOwn(topics, key) ? topics[key] : null;
-  const page = topic ? key : key === "download" ? key : "overview";
+  const page = topic
+    ? key
+    : ["news", "download"].includes(key)
+      ? key
+      : "overview";
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.hash === "#" + page) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  el("news").hidden = page !== "news";
   el("overview").hidden = page !== "overview";
   el("download").hidden = page !== "download";
   el("markets").hidden = !topic;
   document.title =
-    (topic ? topic[0] : page === "overview" ? "首页" : "数据下载") +
-    "｜INSURANCE INSIGHT";
-  if (topic) {
+    (topic
+      ? topic[0]
+      : page === "overview"
+        ? "首页"
+        : page === "news"
+          ? "保险情报"
+          : "数据下载") + "｜INSURANCE INSIGHT";
+  if (topic && groups[topic[2][0]]) {
     const [title, desc, keys] = topic;
     el("heading").textContent = title;
     el("intro").textContent = desc;
@@ -497,11 +507,13 @@ function start() {
   window.addEventListener("resize", () => {
     if (!el("markets").hidden) render();
   });
-  window.addEventListener("hashchange", route);
+
   route();
 }
 
+window.addEventListener("hashchange", route);
 init().catch((e) => {
+  route();
   el("asof").textContent = "读取失败 · " + e.message;
   console.error(e);
 });
