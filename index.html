@@ -161,41 +161,13 @@
       #asof {
         font-size: 14px;
       }
-      .panel,
-      #focus a {
+      .panel {
         display: block;
         background: white;
         border: 1px solid #dde3ea;
         padding: clamp(14px, 3vw, 30px);
         border-radius: 8px;
         margin: 16px 0;
-      }
-      #focus {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-      #focus b {
-        display: block;
-        font: 38px/1.6 Georgia;
-        color: var(--blue);
-      }
-      #focus a:first-child {
-        background: #112942;
-        color: white;
-      }
-      #focus a:first-child b,
-      #focus a:first-child small {
-        color: #bce5ff;
-      }
-      #focus a:hover {
-        text-decoration: none;
-        border-color: var(--blue);
-      }
-      #focus span {
-        display: block;
-        margin-top: 18px;
-        font-size: 14px;
       }
       .action,
       #downloads a {
@@ -228,24 +200,10 @@
         min-width: 0;
       }
       @media (max-width: 720px) {
-        #focus {
-          grid-template-columns: 1fr;
-          gap: 10px;
-        }
-        #focus a {
-          margin: 0;
-        }
         nav {
           gap: 12px;
         }
-        #focus b {
-          font-size: 30px;
-        }
-        #focus span {
-          margin-top: 4px;
-        }
       }
-
       .story {
         border-top: 1px solid #d6dee7;
         margin: 0;
@@ -316,6 +274,142 @@
       #newsStatus {
         overflow-wrap: anywhere;
       }
+
+      #overview {
+        font-variant-numeric: tabular-nums;
+      }
+      #overview h1 {
+        font-size: clamp(24px, 3vw, 34px);
+        margin: 0;
+      }
+      #desk {
+        display: grid;
+        grid-template-columns: 1.12fr 1fr;
+        gap: 24px;
+        margin: 18px 0;
+      }
+      #desk > * {
+        min-width: 0;
+        padding: clamp(16px, 2vw, 26px);
+      }
+      #lead {
+        background: #102c43;
+        color: white;
+        border-top: 4px solid #42b8ae;
+      }
+      #lead small,
+      #lead a {
+        color: #a0e9df;
+      }
+      #lead h2 {
+        font-size: clamp(21px, 2.1vw, 28px);
+        line-height: 1.45;
+        margin: 14px 0;
+      }
+      #lead p {
+        color: #e1ecf4;
+        margin: 10px 0;
+      }
+      #lead b {
+        color: #8ee1d4;
+      }
+      #lead a {
+        display: inline-block;
+        margin-top: 10px;
+        text-decoration: underline;
+      }
+      #watch {
+        background: white;
+        border-top: 4px solid var(--blue);
+      }
+      #watch h2 {
+        font-size: 19px;
+        margin: 0;
+      }
+      #watch p {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      #focus a {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 3px 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #dae3e8;
+        font-size: 14px;
+      }
+      #focus small {
+        grid-column: 1/-1;
+        font-size: 12px;
+      }
+      #focus b {
+        font-size: 18px;
+      }
+      #focus span {
+        min-width: 78px;
+        text-align: right;
+        font-weight: 600;
+      }
+      #focus .down {
+        color: #08726a;
+      }
+      #focus .up {
+        color: #aa4522;
+      }
+      #overview select {
+        font: inherit;
+        font-size: 14px;
+        max-width: 100%;
+        padding: 6px;
+        color: var(--navy);
+        background: white;
+        border: 1px solid #cad5df;
+      }
+      #overview .newshead {
+        margin: 0;
+      }
+      #overview .story summary {
+        padding: 11px 32px 11px 0;
+      }
+      #overview .story small {
+        font-size: 13px;
+      }
+      #overview .action {
+        font-size: 14px;
+      }
+      #overview .story summary span {
+        display: block;
+        color: #506279;
+        font-size: 14px;
+        margin-top: 3px;
+      }
+      @media (max-width: 840px) {
+        #desk {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        header {
+          padding: 14px 0;
+          gap: 10px;
+        }
+        main {
+          padding-top: 16px;
+        }
+        nav {
+          justify-content: flex-start;
+          gap: 8px 14px;
+        }
+        nav a {
+          font-size: 14px;
+        }
+        #focus a {
+          gap: 3px 5px;
+        }
+        #focus b {
+          font-size: 16px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -331,21 +425,37 @@
     <main>
       <div id="asof" role="status">正在核对数据库…</div>
       <section id="overview" hidden>
-        <h1>影响寿险的三项关键利率</h1>
-        <p>从产品定价到长期投资，点击指标查看历史走势和原始出处。</p>
-        <div id="focus"></div>
-        <p>
-          研究值按协会公告发布，国债显示最新日值，历史图取已结束月份的最后有效交易日。
-        </p>
-        <a class="action" download href="data/insurance-focus.csv"
-          >下载精选历史 CSV</a
-        ><a class="action" href="#download">全部数据与更新说明 →</a>
-
         <div class="newshead">
-          <h2>近期保险情报</h2>
-          <a href="#news" class="action">全部新闻与档案 →</a>
+          <h1>保险研究简报</h1>
+          <small id="edition"></small>
         </div>
-        <p>近30天精选 · 点击标题阅读解读与原文</p>
+        <div id="desk">
+          <article id="lead">正在核对新闻来源…</article>
+          <section id="watch">
+            <div class="newshead">
+              <h2>寿险定价与长端利率</h2>
+              <select id="baseline" aria-label="国债比较基准">
+                <option value="day">较前一交易日</option>
+                <option value="month">较上月末</option>
+              </select>
+            </div>
+            <div id="focus"></div>
+            <p id="takeaway"></p>
+            <small
+              >1 基点 = 0.01
+              个百分点。研究值按季比较，不代表产品保证利率。</small
+            ><br />
+            <a class="action" download href="data/insurance-focus.csv"
+              >下载月末国债与研究值 ↓</a
+            >
+          </section>
+        </div>
+        <div class="newshead">
+          <h2>还值得关注</h2>
+          <select id="preferred" aria-label="优先阅读主题">
+            <option value="">综合精选</option></select
+          ><a href="#news" class="action">全部情报 →</a>
+        </div>
         <div id="highlights">正在读取公告…</div>
       </section>
       <section id="news" hidden>

@@ -467,35 +467,71 @@ function route() {
   window.scrollTo(0, 0);
 }
 function start() {
-  el("focus").innerHTML = [
-    ["RESEARCH", "insurance", "定价参考", "观察新产品定价方向"],
-    ["CGB30", "markets", "长期资产", "关注长久期负债匹配"],
-    ["CGB10", "markets", "市场基准", "判断再投资收益压力"],
-  ]
-    .map(([k, page, title, desc]) => {
-      const r =
-        k === "RESEARCH"
-          ? groups[k].at(-1)
-          : data.china_govt_bond_daily.findLast((x) => x.indicator === k);
-      return (
-        '<a href="#' +
-        page +
-        "/" +
-        k +
-        '"><small>' +
-        title +
-        "</small><h3>" +
-        names[k] +
-        "</h3><b>" +
-        r.value +
-        "%</b><small>" +
-        r.date +
-        "</small><span>" +
-        desc +
-        " →</span></a>"
-      );
-    })
-    .join("");
+  function dashboard() {
+    const month = el("baseline").value === "month";
+    const changes = [];
+    el("focus").replaceChildren();
+    for (const k of ["CGB30", "CGB10", "RESEARCH"]) {
+      const research = k === "RESEARCH";
+      const series = research
+        ? groups[k]
+        : data.china_govt_bond_daily.filter((r) => r.indicator === k);
+      const last = series.at(-1);
+      const prior =
+        month && !research
+          ? groups[k].findLast(
+              (r) => r.date.slice(0, 7) < last.date.slice(0, 7),
+            )
+          : series.at(-2);
+      const delta = prior
+        ? Math.round((+last.value - Number(prior.value)) * 10000) / 100
+        : null;
+      changes.push(delta);
+      const a = document.createElement("a");
+      a.href = research ? "#insurance/RESEARCH" : "#markets/" + k;
+      const label = research
+        ? "预定利率研究值"
+        : k === "CGB30"
+          ? "30年国债"
+          : "10年国债";
+      a.innerHTML =
+        label +
+        "<b>" +
+        Number(last.value).toFixed(research ? 2 : 4) +
+        '%</b><span class="' +
+        (delta < 0 ? "down" : "up") +
+        '">' +
+        (delta === null
+          ? "无对照"
+          : delta === 0
+            ? "持平"
+            : (delta > 0 ? "+" : "") + delta.toFixed(2) + " 基点") +
+        "</span><small>" +
+        last.date +
+        (prior ? "　对比 " + prior.date + "（" + prior.value + "%）" : "") +
+        "　↗</small>";
+      el("focus").append(a);
+    }
+    const [long, ten] = changes;
+    const spread = long - ten;
+    el("takeaway").textContent =
+      long === null || ten === null
+        ? "缺少同口径对照。"
+        : "30年与10年国债利差" +
+          (spread === 0
+            ? "持平"
+            : (spread < 0 ? "收窄" : "扩大") +
+              Math.abs(spread).toFixed(2) +
+              "个基点") +
+          "。" +
+          (long < 0
+            ? "新配超长期国债能锁定的收益率下降，需关注到期资金的再投资压力。"
+            : long > 0
+              ? "新配超长期国债可锁定更高收益，同时要关注存量债券价格波动。"
+              : "超长期国债收益率持平，仍需跟踪后续变化。");
+  }
+  el("baseline").onchange = dashboard;
+  dashboard();
   el("series").onchange = () => {
     history.replaceState(
       null,
