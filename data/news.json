@@ -1,0 +1,418 @@
+{
+  "as_of": "2026-12-23",
+  "failed": [],
+  "topics": {
+    "care": [
+      "养老与财富",
+      9,
+      "长期护理|长护险|养老|个人养老金",
+      "留意公共照护支付范围如何改变商业护理保障需求。",
+      "先核对当地失能评估门槛和服务清单。",
+      "逐项比较公共给付与商业护理险的触发条件。"
+    ],
+    "drug": [
+      "医疗与健康",
+      10,
+      "创新药|商保|商业健康|药品目录",
+      "药品准入、价格和支付规则会影响特药责任成本。",
+      "目录收录不能保证商业保单赔付。",
+      "核对药品通用名、适应症、院外购药和事前授权要求。"
+    ],
+    "medical": [
+      "医疗与健康",
+      6,
+      "医保钱包|异地就医|分娩|甲状腺癌|医疗服务价格|医疗保险|生育保险|医保支付",
+      "基本医保支付和就医路径是估算医疗险自付缺口的基础。",
+      "需结合参保地及就医地规则判断实际自付。",
+      "区分个人账户支付、统筹报销与商业理赔。"
+    ],
+    "capital": [
+      "保险公司",
+      9,
+      "保险业机构|金融业机构总资产|险资|偿付能力|分红实现率|结算利率|保费收入|理赔",
+      "关注险企资产规模、配置和履约能力的关系。",
+      "行业规模或单笔投资不能代表保单回报。",
+      "结合偿付能力报告和产品条款解释公司信息。"
+    ],
+    "macro": [
+      "利率与宏观",
+      8,
+      "金融统计|货币政策执行报告|贷款市场报价|存款准备金|降息|国债收益率|利率调整",
+      "信贷与利率环境影响险资再投资机会。",
+      "市场变化不会直接改写已有合同的保证利益。",
+      "结合长期国债曲线判断利率方向，避免单看一个月。"
+    ],
+    "hk": [
+      "全球保险",
+      7,
+      "香港年金|退休|保險|基本利率|人民幣央行票據投標結果",
+      "观察香港市场的退休需求和资金环境。",
+      "跨境规划还需考虑币种、汇率与领取地点。",
+      "比较同币种现金流，单列非保证部分。"
+    ],
+    "rule": [
+      "保险监管",
+      10,
+      "预定利率|最低保证利率|人身保险监管|保险销售",
+      "重点观察新产品保证成本和定价空间。",
+      "研究值与合同保证利益分别核对。",
+      "先确认发文性质、适用险种和生效时间，再解释调整。"
+    ]
+  },
+  "items": [
+    {
+      "date": "2026-12-23",
+      "title": "2026年12月23日人民幣央行票據投標結果",
+      "url": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/2026/12/20261223-3/",
+      "source": "香港金融管理局",
+      "topic": "hk",
+      "feed": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "香港金管局公布一年期人民币央行票据投标结果，发行额200亿元，票面利率1.38%。该利率不能直接用作港险回报假设。"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "国家医疗保障局办公室关于印发《创新药等新上市药品首发价格挂网操作指引（试行）》的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/23/art_104_23732.html",
+      "source": "国家医保局",
+      "topic": "drug",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00",
+      "brief": "医保局发布试行操作指引，明确创新药等新上市药品首发价格的挂网流程。挂网与保单能否赔付是两个环节。"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "医保甲状腺癌患者就医数据",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/21/art_14_23705.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "国家医保局用2023至2025年结算数据分析甲状腺癌患者就医机构及跨省就医情况。就诊人数不能直接当作发病率。"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "国家医疗保障局关于建立创新药等新上市药品首发价格形成机制 分类优化平台挂网服务的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/21/art_104_23718.html",
+      "source": "国家医保局",
+      "topic": "drug",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00",
+      "brief": "国家医保局发布新上市药品首发价格形成机制和平台分类挂网服务通知。"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "医保钱包（职工医保个人账户跨省共济）操作指南→",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/20/art_14_23699.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "生育支持政策“上新”，分娩镇痛全面纳入医保",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/18/art_14_23691.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "医保局介绍分娩镇痛纳入医保的进展。个人负担仍需查当地支付政策。"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "医保钱包2.0支持被共济人跨省异地就医购药",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/17/art_14_23678.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "医保钱包2.0支持被共济人跨省异地就医购药时使用共济额度。"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "香港年金公司與樂善堂攜手舉辦公眾教育活動 推廣退休規劃資訊",
+      "url": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/2026/12/20261216-3/",
+      "source": "香港金融管理局",
+      "topic": "hk",
+      "feed": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "香港年金公司与九龙乐善堂举办公众教育活动，介绍大湾区跨境养老与退休理财规划。"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "开门广集众智 倾听临床一线声音——国家医保局扎实推进国家基本医疗保险医疗服务项目目录编制工作",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/15/art_14_23656.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "2026年11月金融统计数据报告",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html",
+      "source": "中国人民银行",
+      "topic": "macro",
+      "feed": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "央行初步统计显示，11月末社会融资规模存量为470.67万亿元，同比增长7%。"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "2026年3季度末金融业机构总资产567.2万亿元",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121015005859742/index.html",
+      "source": "中国人民银行",
+      "topic": "capital",
+      "feed": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "三季度末保险业机构总资产44.61万亿元，同比增长10.4%。该增速描述资产规模，不能当作投资收益率。"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "医保钱包助力 居民医保参保缴费工作提质增效",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/4/art_14_23593.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "推进医疗服务价格调整 突出劳务价值促进医疗机构良性运转",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/1/art_14_23561.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "从采购数据看医保对创新药的支持",
+      "url": "https://www.nhsa.gov.cn/art/2026/11/30/art_14_23556.html",
+      "source": "国家医保局",
+      "topic": "drug",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "医保钱包代缴居民医保费统筹地区全覆盖 就医购药机构范围不断扩大",
+      "url": "https://www.nhsa.gov.cn/art/2026/11/30/art_14_23553.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-11-27",
+      "title": "福建莆田坚持“调机制、优比价、强基层”优化医疗服务价格体系",
+      "url": "https://www.nhsa.gov.cn/art/2026/11/27/art_14_23538.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-11-25",
+      "title": "药学类医疗服务价格项目立项指南全面落地",
+      "url": "https://www.nhsa.gov.cn/art/2026/11/25/art_14_23519.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-23T14:50:29+08:00"
+    },
+    {
+      "date": "2026-11-23",
+      "title": "聚变与裂变：“核”心背后的险资密码",
+      "url": "https://www.chinalife.com.cn/chinalife/2026-11/26/article_2026112617522089401.html",
+      "source": "中国人寿",
+      "topic": "capital",
+      "feed": "https://www.chinalife.com.cn/chinalife/xwzx/gsxw/",
+      "checked": "2026-12-23T14:50:29+08:00",
+      "brief": "中国人寿以可控核聚变为例，介绍保险资金参与长期科技投资的路径。"
+    },
+    {
+      "date": "2026-11-14",
+      "title": "国家医保局 人力资源社会保障部关于印发《国家基本医疗保险、生育保险和工伤保险药品目录》以及《商业健康保险创新药品目录》（2026年）的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/11/14/art_104_23384.html",
+      "source": "国家医保局",
+      "topic": "drug",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00",
+      "brief": "两部门公布2026年医保药品目录和商业健康保险创新药品目录。查药品时要区分两份目录。"
+    },
+    {
+      "date": "2026-11-04",
+      "title": "2026-11 普通型人身保险预定利率研究值 1.9%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2026/11/4/art_22_109376.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:27+00:00"
+    },
+    {
+      "date": "2026-09-15",
+      "title": "国家医疗保障局关于试行高水平新技术新产品医疗服务价格项目预立项制度的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/9/15/art_104_22141.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00"
+    },
+    {
+      "date": "2026-09-08",
+      "title": "关于开展灵活就业人员、农民工、新就业形态人员参加基本医疗保险提质专项行动的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/9/8/art_104_22045.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00"
+    },
+    {
+      "date": "2026-08-26",
+      "title": "国家医疗保障局关于做好长期护理保险支付管理工作的指导意见",
+      "url": "https://www.nhsa.gov.cn/art/2026/8/26/art_104_21907.html",
+      "source": "国家医保局",
+      "topic": "care",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00",
+      "brief": "国家医保局发布长期护理保险支付管理指导意见，涉及长期照护服务如何支付。"
+    },
+    {
+      "date": "2026-07-21",
+      "title": "2026-07 普通型人身保险预定利率研究值 1.94%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2026/7/21/art_22_109159.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:27+00:00"
+    },
+    {
+      "date": "2026-06-05",
+      "title": "国家医保局办公室 财政部办公厅关于印发《职工基本医疗保险个人账户跨省共济经办规程（试行）》的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/6/5/art_104_20858.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00"
+    },
+    {
+      "date": "2026-05-19",
+      "title": "国家医保局办公室 财政部办公厅关于进一步加强定点零售药店职工基本医疗保险个人账户使用监督管理的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/5/19/art_104_20545.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00"
+    },
+    {
+      "date": "2026-04-24",
+      "title": "2026-04 普通型人身保险预定利率研究值 1.93%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2026/4/24/art_22_108995.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:27+00:00"
+    },
+    {
+      "date": "2026-03-26",
+      "title": "国家医保局 民政部 财政部 人力资源社会保障部 农业农村部 国家卫生健康委 国家税务总局 中国残疾人联合会关于印发《加快建立长期护理保险制度实施方案》的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/3/26/art_104_20039.html",
+      "source": "国家医保局",
+      "topic": "care",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00"
+    },
+    {
+      "date": "2026-01-20",
+      "title": "2026-01 普通型人身保险预定利率研究值 1.89%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2026/1/20/art_22_108880.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:24+00:00"
+    },
+    {
+      "date": "2026-01-09",
+      "title": "国家医保局 财政部关于做好职工基本医疗保险个人账户跨省共济工作的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/1/9/art_104_19293.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "checked": "2026-12-23T14:50:47+08:00"
+    },
+    {
+      "date": "2025-10-29",
+      "title": "2025-10 普通型人身保险预定利率研究值 1.90%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2025/10/29/art_22_108667.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:24+00:00"
+    },
+    {
+      "date": "2025-07-25",
+      "title": "2025-07 普通型人身保险预定利率研究值 1.99%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2025/7/25/art_22_108543.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:24+00:00"
+    },
+    {
+      "date": "2025-04-25",
+      "title": "可以对万能险最低保证利率设置保证期间，保证期满以后可以合理调整最低保证利率",
+      "source": "国家金融监督管理总局",
+      "url": "https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=1206222.json",
+      "topic": "rule",
+      "feed": "insurance_pricing_rules",
+      "checked": "2026-12-22T13:18:47+00:00"
+    },
+    {
+      "date": "2025-04-21",
+      "title": "2025-04 普通型人身保险预定利率研究值 2.13%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2025/4/21/art_22_108345.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:24+00:00"
+    },
+    {
+      "date": "2025-01-10",
+      "title": "2025-01 普通型人身保险预定利率研究值 2.34%",
+      "source": "中国保险行业协会",
+      "url": "https://www.iachina.cn/art/2025/1/10/art_22_108144.html",
+      "topic": "rule",
+      "feed": "insurance_research_history",
+      "checked": "2026-12-22T13:00:24+00:00"
+    },
+    {
+      "date": "2015-09-28",
+      "title": "分红型人身保险的预定利率由保险公司按照审慎原则自行决定",
+      "source": "中国保监会",
+      "url": "https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=359817.json",
+      "topic": "rule",
+      "feed": "insurance_pricing_rules",
+      "checked": "2026-12-22T13:18:47+00:00"
+    },
+    {
+      "date": "2015-02-13",
+      "title": "万能型人身保险的最低保证利率由保险公司按照审慎原则自行决定",
+      "source": "中国保监会",
+      "url": "https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=359811.json",
+      "topic": "rule",
+      "feed": "insurance_pricing_rules",
+      "checked": "2026-12-22T13:18:47+00:00"
+    },
+    {
+      "date": "2013-08-02",
+      "title": "普通型人身保险预定利率由保险公司按照审慎原则自行决定",
+      "source": "中国保监会",
+      "url": "https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId=359800.json",
+      "topic": "rule",
+      "feed": "insurance_pricing_rules",
+      "checked": "2026-12-22T13:18:47+00:00"
+    }
+  ]
+}
