@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "failed": [],
   "topics": {
     "care": [
@@ -60,6 +60,15 @@
     ]
   },
   "items": [
+    {
+      "date": "2026-12-24",
+      "title": "欢迎定点医院、诊所、药店张贴医保钱包招贴画",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/24/art_14_23746.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-25T01:16:03+08:00"
+    },
     {
       "date": "2026-12-23",
       "title": "2026年12月23日人民幣央行票據投標結果",
