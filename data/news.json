@@ -1,6 +1,8 @@
 {
   "as_of": "2026-12-31",
-  "failed": [],
+  "failed": [
+    "https://www.chinalife.com.cn/chinalife/xwzx/gsxw/"
+  ],
   "topics": {
     "care": [
       "养老与财富",
@@ -60,6 +62,15 @@
     ]
   },
   "items": [
+    {
+      "date": "2026-12-31",
+      "title": "医保钱包2.0共济近38亿元 代缴居民医保费超267万人",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/31/art_14_23815.html",
+      "source": "国家医保局",
+      "topic": "medical",
+      "feed": "https://www.nhsa.gov.cn/col/col14/index.html",
+      "checked": "2026-12-31T14:18:09+08:00"
+    },
     {
       "date": "2026-12-25",
       "title": "国新办举行吹风会 介绍新版国家医保药品目录有关情况",
